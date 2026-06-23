@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Archivo } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Bold geometric grotesque for display + body (the heavy headline type).
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-// Archivo is a variable font with a width (wdth) axis. We pull both axes so the
-// display type can run heavy and slightly expanded for the cinematic VidGraph feel.
-const archivo = Archivo({
-  variable: "--font-archivo",
+// Elegant serif used italic for the coral accent words in headings.
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -36,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${archivo.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${instrument.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">{children}</body>
     </html>

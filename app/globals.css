@@ -1,17 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Dark, cinematic VidGraph palette */
-  --bg: #151515;
-  --bg-elev: #0f0f0f;
-  --bg-panel: #1c1c1c;
-  --ink: #f5f5f5;
-  --ink-2: #d8d8d8;
-  --muted: #9a9a9a;
-  --line: rgba(245, 245, 245, 0.12);
-  --line-strong: rgba(245, 245, 245, 0.24);
-  --accent: #0000ee;
+  /* ---- Light, editorial palette (cloned from the Clipzy / Framerbite look) ----
+     Legacy token names are kept so every existing component re-skins at once. */
+  --bg: #f2f0e9; /* warm cream page */
+  --bg-elev: #ffffff; /* white cards */
+  --bg-panel: #ffffff; /* white panels / inputs */
+  --ink: #16140f; /* warm near-black */
+  --ink-2: #4d493f; /* warm body gray */
+  --muted: #8c8678; /* labels / captions */
+  --line: rgba(22, 20, 15, 0.1);
+  --line-strong: rgba(22, 20, 15, 0.18);
+  --accent: #e7552b; /* coral-orange */
   --accent-ink: #ffffff;
+
+  /* Clip aliases (same palette) for the Clipzy section components */
+  --clip-bg: #f2f0e9;
+  --clip-bg-2: #ffffff;
+  --clip-ink: #16140f;
+  --clip-ink-2: #4d493f;
+  --clip-muted: #8c8678;
+  --clip-line: rgba(22, 20, 15, 0.1);
+  --clip-line-strong: rgba(22, 20, 15, 0.18);
+  --clip-accent: #e7552b;
+  --clip-card: #ffffff;
 }
 
 @theme inline {
@@ -23,8 +35,14 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-archivo);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
+}
+
+html {
+  /* Keep anchored sections clear of the fixed nav when jumping via #links. */
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
 }
 
 html,
@@ -34,106 +52,97 @@ body {
 }
 
 body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* ---- Display type: huge, tight, heavy ---- */
+/* ---- Display type: bold geometric grotesque, tight ---- */
 .font-display {
-  font-family: var(--font-display), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
-  font-stretch: 112%;
 }
 
 .display-xl {
-  font-family: var(--font-display), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.86;
-  font-stretch: 115%;
-  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
 }
 
-/* ---- Bracketed uppercase eyebrow label, the VidGraph signature ---- */
-.bracket {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5ch;
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+/* ---- Serif italic accent (the coral words in headlines) ---- */
+.serif,
+.serif-accent {
+  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+/* ---- Small uppercase eyebrow label (replaces the old bracketed eyebrow) ---- */
+.bracket,
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
-}
-
-.bracket::before {
-  content: "[";
-  color: var(--accent);
-}
-
-.bracket::after {
-  content: "]";
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .bracket-muted {
   color: var(--muted);
 }
 
-.bracket-muted::before,
-.bracket-muted::after {
-  color: var(--accent);
-}
-
-/* keep the old eyebrow class alive for any leftover usage */
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-}
-
 /* ---- Buttons ---- */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  border-radius: 10px;
-  padding: 0.85rem 1.4rem;
-  font-size: 0.85rem;
+  gap: 0.55rem;
+  border-radius: 12px;
+  padding: 0.9rem 1.35rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: transform 180ms ease, background 180ms ease, color 180ms ease,
-    border-color 180ms ease;
+  line-height: 1;
+  transition: transform 200ms ease, background 200ms ease, color 200ms ease,
+    border-color 200ms ease;
   will-change: transform;
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 238, 0.7);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 12px 30px -14px rgba(22, 20, 15, 0.6);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: #0a0aff;
+  background: #000;
 }
 
 .btn-ghost {
-  background: var(--bg-panel);
+  background: transparent;
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
 }
 
 .btn-ghost:hover {
   transform: translateY(-2px);
-  border-color: var(--line-strong);
-  background: #242424;
+  border-color: var(--ink);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 12px 30px -14px rgba(231, 85, 43, 0.7);
+}
+
+.btn-accent:hover {
+  transform: translateY(-2px);
+  background: #f0603a;
 }
 
 /* ---- Links ---- */
@@ -163,7 +172,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #ffffff;
+  color: #fff;
 }
 
 /* ---- Marquee ---- */
@@ -220,4 +229,154 @@ body {
   .marquee {
     animation: none;
   }
+}
+
+/* ==================================================================
+   Clipzy section components (used by the home + reused site-wide).
+   Scoped class names so they compose cleanly with the tokens above.
+================================================================== */
+
+.clipzy {
+  min-height: 100vh;
+  background: var(--clip-bg);
+  color: var(--clip-ink);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.clip-hero-glow {
+  background:
+    radial-gradient(
+      60% 50% at 50% 0%,
+      rgba(231, 85, 43, 0.08) 0%,
+      rgba(231, 85, 43, 0) 70%
+    ),
+    radial-gradient(
+      90% 60% at 50% 30%,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0) 60%
+    );
+}
+
+.clip-display {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.clip-serif {
+  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--clip-accent);
+  letter-spacing: -0.01em;
+}
+
+.clip-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clip-muted);
+}
+
+.clip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--clip-line);
+  background: var(--clip-bg-2);
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clip-ink-2);
+  box-shadow: 0 1px 2px rgba(22, 20, 15, 0.04);
+}
+
+.clip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 12px;
+  padding: 0.9rem 1.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 200ms ease, background 200ms ease,
+    border-color 200ms ease, color 200ms ease;
+  will-change: transform;
+}
+
+.clip-btn svg {
+  transition: transform 200ms ease;
+}
+
+.clip-btn-dark {
+  background: var(--clip-ink);
+  color: #fff;
+  box-shadow: 0 12px 30px -14px rgba(22, 20, 15, 0.6);
+}
+
+.clip-btn-dark:hover {
+  transform: translateY(-2px);
+  background: #000;
+}
+
+.clip-btn-dark:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.clip-btn-outline {
+  background: transparent;
+  color: var(--clip-ink);
+  border: 1px solid var(--clip-line-strong);
+}
+
+.clip-btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--clip-ink);
+}
+
+.clip-btn-accent {
+  background: var(--clip-accent);
+  color: #fff;
+  box-shadow: 0 12px 30px -14px rgba(231, 85, 43, 0.7);
+}
+
+.clip-btn-accent:hover {
+  transform: translateY(-2px);
+  background: #f0603a;
+}
+
+.clip-card {
+  background: var(--clip-card);
+  border: 1px solid var(--clip-line);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(22, 20, 15, 0.03),
+    0 18px 40px -28px rgba(22, 20, 15, 0.25);
+}
+
+.clip-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--clip-line);
+}
+
+.clip-marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
 }

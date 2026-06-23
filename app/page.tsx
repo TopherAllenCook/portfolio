@@ -1,27 +1,31 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Story from "@/components/Story";
-import Works from "@/components/Works";
-import Services from "@/components/Services";
-import Stats from "@/components/Stats";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import ClipNav from "@/components/clipzy/ClipNav";
+import ClipHero from "@/components/clipzy/ClipHero";
+import ClipProcess from "@/components/clipzy/ClipProcess";
+import ClipWorks from "@/components/clipzy/ClipWorks";
+import ClipStory from "@/components/clipzy/ClipStory";
+import ClipServices from "@/components/clipzy/ClipServices";
+import ClipResults from "@/components/clipzy/ClipResults";
+import ClipEngagement from "@/components/clipzy/ClipEngagement";
+import ClipFaq from "@/components/clipzy/ClipFaq";
+import ClipCta from "@/components/clipzy/ClipCta";
+import ClipFooter from "@/components/clipzy/ClipFooter";
 
 export default function Home() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <Hero />
-        <Marquee />
-        <Story />
-        <Works />
-        <Services />
-        <Stats />
-        <Contact />
+    <div className="clipzy">
+      <ClipNav />
+      <main>
+        <ClipHero />
+        <ClipProcess />
+        <ClipWorks />
+        <ClipStory />
+        <ClipServices />
+        <ClipResults />
+        <ClipEngagement />
+        <ClipFaq />
+        <ClipCta />
       </main>
-      <Footer />
-    </>
+      <ClipFooter />
+    </div>
   );
 }

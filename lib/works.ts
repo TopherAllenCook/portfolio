@@ -11,7 +11,23 @@ export type Work = {
   link?: { label: string; href: string };
   accent?: string;
   image: string;
+  /** Project / product types used for filtering and search on the work grid. */
+  types: WorkType[];
 };
+
+/** The filterable project / product types. Order controls the filter UI order. */
+export const WORK_TYPES = [
+  "Brand & Story",
+  "Product Marketing",
+  "Web & Funnels",
+  "Growth & Paid Media",
+  "Lifecycle & CRM",
+  "AI & Automation",
+  "Research & Strategy",
+  "Campaign & Creative",
+] as const;
+
+export type WorkType = (typeof WORK_TYPES)[number];
 
 export const works: Work[] = [
   {
@@ -39,6 +55,7 @@ export const works: Work[] = [
     link: { label: "drsabrinaromanoff.com", href: "https://drsabrinaromanoff.com" },
     accent: "#7C5B8C",
     image: "/works/sabrina-romanoff.jpeg",
+    types: ["AI & Automation", "Brand & Story"],
   },
   {
     slug: "nexus-marketing-engineer",
@@ -65,6 +82,7 @@ export const works: Work[] = [
     link: { label: "terpenebeltfarms.com", href: "https://terpenebeltfarms.com" },
     accent: "#4F7A3C",
     image: "/works/terpene-belt-farms.jpeg",
+    types: ["AI & Automation", "Brand & Story"],
   },
   {
     slug: "ridley-academy",
@@ -92,6 +110,7 @@ export const works: Work[] = [
     },
     accent: "#9B2D2D",
     image: "/works/ridley-academy.jpeg",
+    types: ["Web & Funnels", "Brand & Story"],
   },
   {
     slug: "real-estate-hospitality",
@@ -100,13 +119,13 @@ export const works: Work[] = [
     period: "2025",
     category: "Brand & Web Redesign",
     headline:
-      "Rebuilding the digital home of a Utah real estate and hospitality group, end to end.",
+      "Rebuilding the digital home of a multi-brand real estate and hospitality group, end to end.",
     summary:
-      "A freelance engagement rebuilding the full website for a Utah real estate and hospitality group and its sub-brands across development and hospitality. Architecture, UX, visual design, and copy, with the brand told back to its audience in one coherent story across every page.",
+      "A freelance engagement to rebuild the full web presence for a real estate and hospitality group spanning development and guest experience. I led information architecture, UX, visual design, and copy, then pulled a set of loosely connected sub-brands into one coherent story that reads the same on every page, from the first scroll to the final call to action.",
     highlights: [
-      "Led information architecture, UX, visual design, and copy for the full site",
-      "Aligned multiple sub-brands across development and hospitality under one narrative system",
-      "Translated a long history of buildings and projects into a clear, story-first presentation",
+      "Led information architecture, UX, visual design, and copy for the full multi-page site",
+      "Unified development and hospitality sub-brands under one narrative and visual system",
+      "Turned a long, complex portfolio of properties and projects into a clear, story-first experience",
     ],
     metrics: [
       { label: "Scope of redesign", value: "End to end" },
@@ -115,6 +134,7 @@ export const works: Work[] = [
     ],
     accent: "#8B6F47",
     image: "/works/real-estate-hospitality.jpeg",
+    types: ["Brand & Story", "Web & Funnels"],
   },
   {
     slug: "one-music-schools",
@@ -138,6 +158,7 @@ export const works: Work[] = [
     ],
     accent: "#B94A2C",
     image: "/works/one-music-schools.jpeg",
+    types: ["Growth & Paid Media", "Lifecycle & CRM", "Brand & Story"],
   },
   {
     slug: "jack-carr-official",
@@ -162,6 +183,7 @@ export const works: Work[] = [
     link: { label: "officialjackcarr.com", href: "https://officialjackcarr.com" },
     accent: "#2A2722",
     image: "/works/jack-carr-official.jpeg",
+    types: ["Brand & Story", "Web & Funnels", "Lifecycle & CRM"],
   },
   {
     slug: "wgu-academy",
@@ -185,28 +207,33 @@ export const works: Work[] = [
     ],
     accent: "#3F5A3F",
     image: "/works/wgu-academy.jpeg",
+    types: ["Growth & Paid Media", "Lifecycle & CRM"],
   },
   {
     slug: "doterra",
     client: "doTERRA International",
     role: "Associate Product Marketing & Brand Manager",
     period: "Feb 2019 — Jul 2021",
-    category: "Brand & Product Launches",
-    headline: "Telling the story of 40+ products into competitive wellness categories.",
+    category: "Brand, Product & Holiday Launches",
+    headline:
+      "Telling the story of 40+ products, from everyday wellness to the limited-edition Holiday Collection.",
     summary:
-      "Owned brand strategy, product positioning, and launch storytelling for a global consumer wellness company. Built narrative architecture, GTM plans, and creative direction for 40+ products across competitive categories, contributing to $120M+ in product revenue.",
+      "Owned brand strategy, product positioning, and launch storytelling for a global consumer wellness company. Built narrative architecture, GTM plans, and creative direction for 40+ products across competitive categories, contributing to $120M+ in product revenue. That remit included doTERRA's seasonal, limited-edition launches, the marquee being the annual Holiday Collection, a fast-moving program of festive blends, gift sets, and diffusers released for a few weeks each winter and built to sell out.",
     highlights: [
       "Led launch strategy for 40+ products across competitive categories",
+      "Shaped seasonal storytelling for the limited-edition Holiday Collection, including work on the 2021 lineup anchored by the Holiday Joy and Holiday Peace blends, gift sets, and diffusers",
       "Conducted UX research and market gap analysis across 5 product categories",
       "Built SWOT analyses and business cases presented to senior leadership",
     ],
     metrics: [
       { label: "Products launched", value: "40+" },
       { label: "Revenue contribution", value: "$120M+" },
+      { label: "Holiday Collection", value: "Annual" },
       { label: "Categories analyzed", value: "5" },
     ],
     accent: "#7C5B3F",
     image: "/works/doterra.jpeg",
+    types: ["Product Marketing", "Brand & Story", "Campaign & Creative"],
   },
   {
     slug: "inscipher",
@@ -229,6 +256,7 @@ export const works: Work[] = [
     ],
     accent: "#2F4858",
     image: "/works/inscipher.jpeg",
+    types: ["Product Marketing", "Brand & Story"],
   },
   {
     slug: "glymed-plus",
@@ -253,6 +281,7 @@ export const works: Work[] = [
     link: { label: "glymedplus.com", href: "https://www.glymedplus.com" },
     accent: "#C8553D",
     image: "/works/glymed-plus.jpeg",
+    types: ["Brand & Story", "Campaign & Creative"],
   },
   {
     slug: "get-found-ai",
@@ -277,6 +306,7 @@ export const works: Work[] = [
     link: { label: "getfoundai.co", href: "https://getfoundai.co" },
     accent: "#4A6B8A",
     image: "/works/get-found-ai.jpeg",
+    types: ["AI & Automation", "Product Marketing", "Web & Funnels"],
   },
   {
     slug: "glide-cleaners",
@@ -304,6 +334,7 @@ export const works: Work[] = [
     },
     accent: "#1F6F8B",
     image: "/works/glide-cleaners.jpeg",
+    types: ["Web & Funnels", "Brand & Story"],
   },
   {
     slug: "glide-window-cleaning-audit",
@@ -327,6 +358,7 @@ export const works: Work[] = [
     ],
     accent: "#4F7CAC",
     image: "/works/glide-window-cleaning.jpeg",
+    types: ["Growth & Paid Media", "Research & Strategy"],
   },
   {
     slug: "dieu-humilie",
@@ -350,11 +382,12 @@ export const works: Work[] = [
     ],
     accent: "#A6826A",
     image: "/works/dieu-humilie.jpeg",
+    types: ["Brand & Story", "Product Marketing", "Campaign & Creative"],
   },
   {
     slug: "amavi",
-    client: "Amāvī",
-    role: "Associate Product Marketing & Brand Manager · doTERRA R&D",
+    client: "Amavi (doTERRA R&D)",
+    role: "Associate Product Marketing & Brand Manager",
     period: "2021",
     category: "Market Research & Product Concept",
     headline:
@@ -373,6 +406,7 @@ export const works: Work[] = [
     ],
     accent: "#3E5B6A",
     image: "/works/amavi.jpeg",
+    types: ["Product Marketing", "Research & Strategy"],
   },
   {
     slug: "doterra-wellness-program",
@@ -396,6 +430,7 @@ export const works: Work[] = [
     ],
     accent: "#5A7C5A",
     image: "/works/wellness-program.jpeg",
+    types: ["Research & Strategy"],
   },
   {
     slug: "doterra-mothers-day-2020",
@@ -418,6 +453,7 @@ export const works: Work[] = [
       { label: "Channels", value: "Paid, organic, CRM" },
     ],
     accent: "#C2554A",
-    image: "/works/mothers-day/products-strip.jpeg",
+    image: "/works/mothers-day-2020.jpeg",
+    types: ["Campaign & Creative", "Brand & Story"],
   },
 ];

@@ -1,0 +1,23 @@
+# Local scratch / scraping / job-hunt working dirs (not part of the site build)
+.firecrawl
+.playwright-mcp
+.agents
+.job-apply-assets
+.li-jobs
+.skool-scrape
+.sabrina-voice
+.tbf-voice
+.tmp
+# Stray working artifacts at repo root
+caps.json
+caps2.json
+endcard.json
+/*.png
+Ridley_Concept_Chris-Cook.html
+ridley-funnel-guide-raw.txt
+ridley-guide-text.txt
+ridley-send-state.yml
+ridley-thread.yml
+indeed-inbox-verify.yml
+indeed-msgs.yml
+upwork-shortlist-2026-06-03.md
