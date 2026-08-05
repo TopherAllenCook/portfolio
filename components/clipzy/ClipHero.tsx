@@ -16,7 +16,7 @@ export default function ClipHero() {
   return (
     <section
       id="top"
-      className="clip-hero-glow relative overflow-hidden px-4 pt-36 pb-16 md:pt-44"
+      className="clip-hero-glow relative overflow-hidden px-4 pt-36 pb-20 md:pt-44 md:pb-28"
     >
       <div className="mx-auto max-w-[1000px] text-center">
         <span className="clip-pill reveal">
@@ -51,8 +51,8 @@ export default function ClipHero() {
       </div>
 
       {/* Worked-with marquee */}
-      <div className="reveal reveal-delay-4 mx-auto mt-20 max-w-[1200px]">
-        <p className="mb-7 text-center text-sm text-[color:var(--clip-muted)]">
+      <div className="reveal reveal-delay-4 mx-auto mt-24 max-w-[1200px] border-t border-[color:var(--clip-line)] pt-9 md:mt-28">
+        <p className="mx-auto mb-6 max-w-[36ch] text-center text-[11px] uppercase leading-relaxed tracking-[0.13em] text-[color:var(--clip-muted)] md:text-xs md:tracking-[0.16em]">
           Trusted with brands across consumer goods, media, and B2B
         </p>
         <div className="clip-marquee-mask overflow-hidden marquee-track">
@@ -60,7 +60,7 @@ export default function ClipHero() {
             {loop.map((name, i) => (
               <span
                 key={`${name}-${i}`}
-                className="clip-display whitespace-nowrap px-7 text-xl text-[color:var(--clip-muted)] md:text-2xl"
+                className="clip-display whitespace-nowrap px-7 text-lg text-[color:var(--clip-muted)] md:text-xl"
               >
                 {name}
               </span>

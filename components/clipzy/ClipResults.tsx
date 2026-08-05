@@ -28,33 +28,33 @@ const results = [
 
 export default function ClipResults() {
   return (
-    <section className="px-4 py-20 md:py-28">
+    <section className="clip-band-ink clip-sec px-4">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-12 text-center">
+        <div className="mb-14">
           <span className="clip-eyebrow">Selected outcomes</span>
-          <h2 className="clip-display mx-auto mt-4 max-w-[18ch] text-[clamp(2rem,5vw,3.5rem)]">
+          <h2 className="clip-display mt-4 max-w-[18ch] text-[clamp(2rem,5vw,3.5rem)]">
             Numbers that <span className="clip-serif">actually moved</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="clip-rule-list grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-4 lg:gap-x-10">
           {results.map((r) => (
-            <div key={r.client} className="clip-card flex flex-col p-7">
-              <div className="clip-display text-[clamp(2.5rem,5vw,3.25rem)] text-[color:var(--clip-accent)]">
+            <div key={r.client} className="py-8">
+              <dt className="clip-display text-[clamp(2.5rem,5vw,3.25rem)] leading-none text-[color:var(--clip-accent)]">
                 {r.metric}
-              </div>
-              <div className="mt-1 text-sm font-semibold text-[color:var(--clip-ink)]">
-                {r.detail}
-              </div>
-              <div className="mt-4 border-t border-[color:var(--clip-line)] pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--clip-muted)]">
-                {r.client}
-              </div>
-              <p className="mt-2 text-[13px] leading-relaxed text-[color:var(--clip-ink-2)]">
-                {r.note}
-              </p>
+              </dt>
+              <dd>
+                <p className="mt-3 text-sm font-semibold">{r.detail}</p>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-[rgba(247,244,236,0.6)]">
+                  {r.client}
+                </p>
+                <p className="mt-2 max-w-[42ch] text-[13px] leading-relaxed text-[rgba(247,244,236,0.72)]">
+                  {r.note}
+                </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

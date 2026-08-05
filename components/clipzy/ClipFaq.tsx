@@ -29,25 +29,25 @@ export default function ClipFaq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="px-4 py-20 md:py-28">
+    <section className="clip-sec-tight px-4">
       <div className="mx-auto max-w-[820px]">
-        <div className="mb-12 text-center">
+        <div className="mb-11 text-center">
           <span className="clip-eyebrow">FAQ</span>
           <h2 className="clip-display mx-auto mt-4 max-w-[16ch] text-[clamp(2rem,5vw,3.5rem)]">
             Everything you <span className="clip-serif">need to know</span>
           </h2>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="clip-rule-list clip-rule-close flex flex-col">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="clip-card overflow-hidden">
+              <div key={f.q} className="overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-5 py-6 text-left"
                 >
                   <span className="clip-display text-lg md:text-xl">{f.q}</span>
                   <span
@@ -74,7 +74,7 @@ export default function ClipFaq() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 text-[15px] leading-relaxed text-[color:var(--clip-ink-2)]">
+                    <p className="max-w-[68ch] pb-7 pr-12 text-[15px] leading-relaxed text-[color:var(--clip-ink-2)]">
                       {f.a}
                     </p>
                   </div>

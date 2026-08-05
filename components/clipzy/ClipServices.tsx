@@ -33,32 +33,26 @@ const capabilities = [
 
 export default function ClipServices() {
   return (
-    <section id="services" className="px-4 py-20 md:py-28">
+    <section id="services" className="clip-sec-tight px-4">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-12 text-center">
+        <div className="mb-11">
           <span className="clip-eyebrow">Capabilities</span>
-          <h2 className="clip-display mx-auto mt-4 max-w-[20ch] text-[clamp(2rem,5vw,3.5rem)]">
+          <h2 className="clip-display mt-4 max-w-[16ch] text-[clamp(2rem,5vw,3.5rem)]">
             Everything you need to{" "}
             <span className="clip-serif">move the number</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="clip-rule-list clip-rule-close grid sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3 lg:gap-x-14">
           {capabilities.map((c) => (
-            <div
-              key={c.title}
-              className="clip-card flex min-h-[210px] flex-col p-7 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-[color:var(--clip-accent)]/10 text-[color:var(--clip-accent)]">
-                <span className="clip-display text-lg">+</span>
-              </div>
-              <h3 className="clip-display text-xl">{c.title}</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-[color:var(--clip-ink-2)]">
+            <div key={c.title} className="py-7">
+              <dt className="clip-display text-xl">{c.title}</dt>
+              <dd className="mt-2.5 max-w-[46ch] text-[15px] leading-relaxed text-[color:var(--clip-ink-2)]">
                 {c.blurb}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

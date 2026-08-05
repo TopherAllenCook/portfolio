@@ -26,10 +26,10 @@ const cols = [
 
 export default function ClipFooter() {
   return (
-    <footer className="px-4 pb-10">
+    <footer className="px-4 pb-14">
       <div className="mx-auto max-w-[1200px]">
-        <div className="clip-card p-8 md:p-12">
-          <div className="flex flex-col justify-between gap-10 md:flex-row">
+        <div className="border-t border-[color:var(--clip-line)] pt-12">
+          <div className="flex flex-col justify-between gap-12 md:flex-row">
             <div className="max-w-xs">
               <div className="flex items-center gap-2.5">
                 <span className="grid h-7 w-7 place-items-center rounded-md bg-[color:var(--clip-accent)] text-sm font-extrabold text-white">

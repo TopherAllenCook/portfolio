@@ -1,6 +1,6 @@
 export default function ClipCta() {
   return (
-    <section id="contact" className="px-4 py-20 md:py-28">
+    <section id="contact" className="clip-sec-wide px-4">
       <div className="mx-auto max-w-[1200px]">
         <div className="clip-hero-glow relative overflow-hidden rounded-[28px] bg-[color:var(--clip-ink)] px-6 py-20 text-center md:py-28">
           <span className="clip-pill !border-white/15 !bg-white/10 !text-white/80">

@@ -2,23 +2,33 @@
 *Synthesis of the 8 ranked automations from the Marketing Engineer roadmap, paired with the actual n8n workflows already shipped and the ones queued for the first 90 days.*
 
 ## Shipped (live in n8n)
-1. **TBF Content Demo — Four Surfaces** (`workflow ID Q18KG1AOdwNEn1B6`)
-   - Webhook: `https://financiallyfitphotographe.app.n8n.cloud/webhook/tbf-content-demo`
+1. **TBF Content Repurposer** (`workflow ID Q18KG1AOdwNEn1B6`)
+   - Webhook: `https://webhook-endpoint-redacted.invalid/webhook/tbf-content-demo`
    - Input: `{ topic: string }`
    - Output: `{ surfaces: { instagram, linkedin, email_subject, email_body, blog_headline, blog_lede } }`
    - Voice Manual loaded as system prompt; Claude Sonnet 4.6 + Structured Output Parser
    - Average round-trip: 25-30s
    - Status: ✅ Live on production
 
-2. **TBF Full Content Stack — SEO + AEO + GEO + Social** (queued for build)
-   - Webhook: TBD
+2. **TBF Full Content Stack — SEO + AEO + GEO + Social** (`workflow ID YLHnkohCbTtnkFb8`)
+   - Webhook: `https://webhook-endpoint-redacted.invalid/webhook/tbf-content-stack`
    - Input: `{ topic: string, audience?: "vape" | "beverage" | "edible" | "distributor" }`
-   - Output: full 12-surface bundle (social + SEO meta + AEO Q&A + GEO snippets)
-   - Average round-trip: ~60s
-   - Status: 🟡 Building
+   - Output: full bundle — social (6) + SEO (meta_title, meta_description, h1, primary_keyword, 5 internal links, TechArticle JSON-LD) + AEO (question, direct_answer, full_answer, FAQPage schema) + GEO (definition, comparison, statistic snippets)
+   - Voice Manual loaded as system prompt; Claude Sonnet 4.6 + Structured Output Parser
+   - Average round-trip: 66-74s (measured 2026-06-08)
+   - Driven by `bin/tbf run full-stack <brief.md>` → writes 7 surface files + _raw.json to drafts/
+   - Status: ✅ Live on production
+
+3. **Sample-Pack Triage Agent** (`workflow ID 4hiW0evbJPYprAwI`)
+   - Webhook: `https://webhook-endpoint-redacted.invalid/webhook/tbf-sample-pack-triage`
+   - Input: FLAT top-level fields — `{ company, website, product_line, requester_title, ... }` (NOT nested under `prospect`)
+   - Flow: domain enrichment off `website` → classify (vape/beverage/edible/distributor) → fit score + likely-formulation-problem → personalized reply email in Voice Manual style
+   - Output: `{ classification, fit_score, fit_reasoning, recommended_sample_pack, likely_formulation_problem, email: { subject, body } }`
+   - Driven by `bin/tbf run sample-pack-triage <brief.md>` → writes triage.md + reply-email.md
+   - Average round-trip: ~24s (measured 2026-06-08)
+   - Status: ✅ Live (classify + enrich + draft). Approval-queue / Gmail-send tail not yet wired.
 
 ## Roadmap (in priority order)
-3. **Sample-Pack Triage Agent** — webhook on form submit → Apify scrape requester domain → classify (vape/beverage/edible) → personalized technical reply email drafted in Voice Manual style → Airtable approval queue → Gmail send
 4. **Vintage Release Engine** — Airtable webhook on new COA → triggers `tbf-content-demo` → splits into trade press email, LinkedIn announcement, IG carousel, wholesale broadcast → queued for approval
 5. **Blog Splinter** — RSS poll → new blog detected → splinters into 7 LinkedIn carousels, 5 X threads, 10 IG captions, one cold-email pitch → Airtable approval
 6. **Terpene Research Watcher** — daily cron on PubMed + Google Scholar + trade press → relevance classifier → if hook detected, draft a TBF technical commentary post → Slack alert

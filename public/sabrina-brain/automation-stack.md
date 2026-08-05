@@ -2,7 +2,7 @@
 *Live and queued workflows tuned to her creator-economy + clinical-practice surface mix. Different from a B2B brand stack: more press-focused, more short-form, more topic-reactive.*
 
 ## Shipped (live in n8n)
-1. **TBF Content Demo — Four Surfaces** (`workflow ID Q18KG1AOdwNEn1B6`) — generalizable, not Sabrina-specific yet.
+1. **TBF Content Repurposer** (`workflow ID Q18KG1AOdwNEn1B6`) — generalizable, not Sabrina-specific yet.
 2. **TBF Full Content Stack** (`workflow ID YLHnkohCbTtnkFb8`) — generalizable, not Sabrina-specific yet.
 3. **Sabrina Content Stack — Press + Social + AEO + GEO** (queued for build)
    - Will mirror the TBF Full Content Stack but with Sabrina's brain files loaded

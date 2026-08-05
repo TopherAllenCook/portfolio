@@ -32,12 +32,12 @@ export default function ClipWorks() {
   const filters = ["All", ...WORK_TYPES];
 
   return (
-    <section id="work" className="px-4 py-20 md:py-28">
+    <section id="work" className="clip-sec-wide px-4">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="mb-11 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="clip-eyebrow">Work</span>
-            <h2 className="clip-display mt-4 max-w-[16ch] text-[clamp(2rem,5vw,3.5rem)]">
+            <h2 className="clip-display mt-4 max-w-[13ch] text-[clamp(2rem,5vw,3.5rem)]">
               Recent work for{" "}
               <span className="clip-serif">brands &amp; creators</span>
             </h2>
@@ -124,71 +124,98 @@ export default function ClipWorks() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {filtered.map((w, i) => (
-              <Link
-                key={w.slug}
-                href={`/work/${w.slug}`}
-                className="clip-card group block overflow-hidden p-2.5 transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[16px]">
-                  <Image
-                    src={w.image}
-                    alt={`${w.client} preview`}
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-[color:var(--clip-ink)] backdrop-blur">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="clip-btn clip-btn-dark absolute right-4 top-4 translate-y-1 !px-3 !py-2 text-xs opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    View case study
-                    <svg
-                      width="11"
-                      height="11"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      aria-hidden
-                    >
-                      <path
-                        d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </div>
-
-                <div className="px-3 pb-3 pt-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--clip-accent)]">
-                    {w.category}
-                  </div>
-                  <h3 className="clip-display mt-2 text-xl md:text-2xl">
-                    {w.client}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-snug text-[color:var(--clip-ink-2)]">
-                    {w.headline}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {w.types.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full bg-[color:var(--clip-accent)]/10 px-2.5 py-1 text-[11px] font-semibold text-[color:var(--clip-accent)]"
+          /* Two tiers, not seventeen equals. The lead work carries double the
+             column span and a wider crop; the rest sit at a tighter density so
+             the grid reads as a ranked shelf instead of a wall. */
+          <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-6">
+            {filtered.map((w, i) => {
+              const lead = i < 2;
+              return (
+                <Link
+                  key={w.slug}
+                  href={`/work/${w.slug}`}
+                  className={`group block ${
+                    lead ? "sm:col-span-2 lg:col-span-3" : "lg:col-span-2"
+                  }`}
+                >
+                  <div
+                    className={`relative overflow-hidden rounded-[18px] border border-[color:var(--clip-line)] ${
+                      lead ? "aspect-[16/10]" : "aspect-[16/11]"
+                    }`}
+                  >
+                    <Image
+                      src={w.image}
+                      alt={`${w.client} preview`}
+                      fill
+                      sizes={
+                        lead
+                          ? "(min-width: 1024px) 50vw, 100vw"
+                          : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      }
+                      className="object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.04]"
+                    />
+                    <span className="clip-btn clip-btn-dark absolute right-4 top-4 translate-y-1 !px-3 !py-2 text-xs opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      View case study
+                      <svg
+                        width="11"
+                        height="11"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        aria-hidden
                       >
-                        {t}
+                        <path
+                          d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+
+                  <div className="pt-5">
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-[11px] font-semibold tabular-nums text-[color:var(--clip-muted)]">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                    ))}
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--clip-accent)]">
+                        {w.category}
+                      </span>
+                    </div>
+                    <h3
+                      className={`clip-display mt-2.5 ${
+                        lead ? "text-2xl md:text-3xl" : "text-xl"
+                      }`}
+                    >
+                      {w.client}
+                    </h3>
+                    <p
+                      className={`mt-2 max-w-[52ch] text-sm leading-snug text-[color:var(--clip-ink-2)] ${
+                        lead ? "line-clamp-3" : "line-clamp-2"
+                      }`}
+                    >
+                      {w.headline}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {w.types.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-[color:var(--clip-line)] px-2.5 py-0.5 text-[11px] font-medium text-[color:var(--clip-muted)]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-2.5 text-xs text-[color:var(--clip-muted)]">
+                      <span>{w.role}</span>
+                      <span aria-hidden>·</span>
+                      <span>{w.period}</span>
+                    </div>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[color:var(--clip-line)] pt-3 text-xs text-[color:var(--clip-muted)]">
-                    <span>{w.role}</span>
-                    <span>{w.period}</span>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>

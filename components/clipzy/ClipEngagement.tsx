@@ -41,7 +41,7 @@ const modes = [
 
 export default function ClipEngagement() {
   return (
-    <section className="px-4 py-20 md:py-28">
+    <section className="clip-sec px-4">
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-12 text-center">
           <span className="clip-eyebrow">Ways to work together</span>
@@ -56,7 +56,7 @@ export default function ClipEngagement() {
               key={m.name}
               className={`clip-card flex flex-col p-8 ${
                 m.featured
-                  ? "ring-2 ring-[color:var(--clip-accent)]"
+                  ? "border-[color:var(--clip-accent)] shadow-[0_1px_2px_rgba(22,20,15,0.03),0_24px_50px_-30px_rgba(231,85,43,0.45)]"
                   : ""
               }`}
             >

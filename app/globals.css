@@ -24,6 +24,14 @@
   --clip-line-strong: rgba(22, 20, 15, 0.18);
   --clip-accent: #e7552b;
   --clip-card: #ffffff;
+  --clip-ink-inv: #f7f4ec; /* warm off-white for text on ink surfaces */
+
+  /* ---- Section rhythm ----
+     Three tiers so the page has a beat instead of one repeated slab.
+     Assigned by section importance, not applied uniformly. */
+  --sec-tight: clamp(3rem, 5.5vw, 4.75rem);
+  --sec: clamp(4.5rem, 8vw, 7rem);
+  --sec-wide: clamp(6rem, 11vw, 10rem);
 }
 
 @theme inline {
@@ -362,6 +370,45 @@ body {
   height: 1px;
   width: 100%;
   background: var(--clip-line);
+}
+
+/* ---- Section rhythm tiers ---- */
+.clip-sec {
+  padding-block: var(--sec);
+}
+
+.clip-sec-tight {
+  padding-block: var(--sec-tight);
+}
+
+.clip-sec-wide {
+  padding-block: var(--sec-wide);
+}
+
+/* ---- Ink band: one tonal break mid-page so the cream isn't unbroken ---- */
+.clip-band-ink {
+  background: var(--clip-ink);
+  color: var(--clip-ink-inv);
+}
+
+.clip-band-ink .clip-eyebrow {
+  color: rgba(247, 244, 236, 0.55);
+}
+
+/* ---- Hairline-separated lists: the alternative to a card per row ---- */
+.clip-rule-list > * {
+  border-top: 1px solid var(--clip-line);
+}
+
+/* Closes the list with a matching rule. On its own so multi-column grids can
+   opt out, where a single last-child rule would read as a stray fragment. */
+.clip-rule-close {
+  border-bottom: 1px solid var(--clip-line);
+}
+
+.clip-band-ink .clip-rule-list > *,
+.clip-band-ink .clip-rule-close {
+  border-color: rgba(247, 244, 236, 0.16);
 }
 
 .clip-marquee-mask {

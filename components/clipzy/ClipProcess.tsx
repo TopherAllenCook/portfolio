@@ -21,28 +21,42 @@ const steps = [
 
 export default function ClipProcess() {
   return (
-    <section className="px-4 py-20 md:py-28">
+    <section className="clip-sec-tight px-4">
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-12 text-center">
-          <span className="clip-eyebrow">How I work</span>
-          <h2 className="clip-display mx-auto mt-4 max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)]">
-            One method, <span className="clip-serif">brand to number</span>
-          </h2>
+        <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
+          <div className="md:col-span-7">
+            <span className="clip-eyebrow">How I work</span>
+            <h2 className="clip-display mt-4 max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)]">
+              One method, <span className="clip-serif">brand to number</span>
+            </h2>
+          </div>
+          <p className="text-[15px] leading-relaxed text-[color:var(--clip-ink-2)] md:col-span-4 md:col-start-9">
+            Three moves, in order. Skipping the first is why most brand work
+            stalls at the second.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <ol className="clip-rule-list clip-rule-close">
           {steps.map((s) => (
-            <div key={s.n} className="clip-card p-7 md:p-8">
-              <span className="clip-display text-[color:var(--clip-accent)] text-2xl">
+            <li
+              key={s.n}
+              className="grid gap-x-10 gap-y-3 py-8 md:grid-cols-12 md:py-11"
+            >
+              <span
+                className="clip-display text-[clamp(2rem,4vw,3rem)] leading-none text-[color:var(--clip-line-strong)] md:col-span-2"
+                aria-hidden
+              >
                 {s.n}
               </span>
-              <h3 className="clip-display mt-5 text-2xl">{s.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[color:var(--clip-ink-2)]">
+              <h3 className="clip-display text-2xl md:col-span-4 md:text-[1.75rem]">
+                {s.title}
+              </h3>
+              <p className="max-w-[62ch] text-[15px] leading-relaxed text-[color:var(--clip-ink-2)] md:col-span-6">
                 {s.blurb}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
