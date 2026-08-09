@@ -1,0 +1,954 @@
+<title>Scent Venture Blueprint, Salt Lake City</title>
+<style>
+  :root {
+    --ground:      #F2F0F1;
+    --surface:     #FBFAFB;
+    --surface-2:   #E9E6E8;
+    --ink:         #1A171C;
+    --ink-2:       #4E4854;
+    --ink-3:       #7A7280;
+    --rule:        #DAD5D9;
+    --rule-soft:   #E6E2E5;
+    --accent:      #C2456B;
+    --accent-ink:  #A5375A;
+    --accent-wash: #F7E9EE;
+    --support:     #3E6FA8;
+    --support-ink: #335C8C;
+    --good:        #3F7D52;
+    --warn:        #8A5E10;
+    --crit:        #A8352F;
+    --crit-wash:   #F8E9E8;
+
+    --display: "Didot", "Bodoni MT", "Big Caslon", "Hoefler Text", "Playfair Display", Garamond, Georgia, serif;
+    --body: Optima, Candara, "Gill Sans MT", "Gill Sans", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+    --measure: 68ch;
+    --wide: 1000px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #141216;
+      --surface:     #1C1920;
+      --surface-2:   #262128;
+      --ink:         #EFEBF0;
+      --ink-2:       #B4ACB8;
+      --ink-3:       #837A88;
+      --rule:        #332E37;
+      --rule-soft:   #272229;
+      --accent:      #DE5C7E;
+      --accent-ink:  #E8829C;
+      --accent-wash: #2C1A21;
+      --support:     #5B93D1;
+      --support-ink: #7FAADD;
+      --good:        #6FA87F;
+      --warn:        #D2A44E;
+      --crit:        #DE7A72;
+      --crit-wash:   #2E1C1B;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #141216;
+    --surface:     #1C1920;
+    --surface-2:   #262128;
+    --ink:         #EFEBF0;
+    --ink-2:       #B4ACB8;
+    --ink-3:       #837A88;
+    --rule:        #332E37;
+    --rule-soft:   #272229;
+    --accent:      #DE5C7E;
+    --accent-ink:  #E8829C;
+    --accent-wash: #2C1A21;
+    --support:     #5B93D1;
+    --support-ink: #7FAADD;
+    --good:        #6FA87F;
+    --warn:        #D2A44E;
+    --crit:        #DE7A72;
+    --crit-wash:   #2E1C1B;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .doc {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 24px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .col { max-width: var(--measure); }
+
+  p, ul, ol { margin: 0 0 1.05em; }
+  ul, ol { padding-left: 1.15em; }
+  li { margin-bottom: 0.4em; }
+  li::marker { color: var(--ink-3); }
+  strong { font-weight: 600; color: var(--ink); }
+
+  a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { color: var(--accent); }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    padding: 92px 0 46px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 26px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(2.9rem, 7.5vw, 5.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    margin: 0 0 26px;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--accent-ink); }
+  .standfirst {
+    font-size: 1.24rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin-top: 36px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .meta-row span b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- sections ---------- */
+
+  section { padding: 66px 0 0; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 26px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-ink);
+    flex: none;
+    padding-top: 4px;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1.06rem;
+    letter-spacing: 0.005em;
+    margin: 34px 0 10px;
+  }
+  h4 {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 12px;
+  }
+
+  /* ---------- thesis ---------- */
+
+  .thesis {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    padding: 34px 36px;
+    margin: 40px 0 0;
+  }
+  .thesis p { margin-bottom: 0.9em; }
+  .thesis p:last-child { margin-bottom: 0; }
+  .thesis .lede {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1.32;
+    color: var(--ink);
+  }
+
+  /* ---------- finding cards ---------- */
+
+  .findings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .finding {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .finding .tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--crit);
+  }
+  .finding h3 { margin: 0; font-size: 1.12rem; }
+  .finding p { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+  .finding .sting {
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .finding .sting b { color: var(--accent-ink); }
+
+  /* ---------- figure & chart ---------- */
+
+  figure {
+    margin: 32px 0 0;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 26px 26px 20px;
+  }
+  .fig-scroll { overflow-x: auto; }
+  figure svg { display: block; width: 100%; min-width: 560px; height: auto; }
+  figcaption {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 0.87rem;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+
+  .ax-line { stroke: var(--rule); stroke-width: 1; }
+  .ax-grid { stroke: var(--rule-soft); stroke-width: 1; }
+  .ax-txt { fill: var(--ink-3); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; }
+  .ax-title { fill: var(--ink-3); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .pt-label { fill: var(--ink); font-family: var(--body); font-size: 13.5px; font-weight: 600; }
+  .pt-sub { fill: var(--ink-3); font-family: var(--mono); font-size: 10.5px; }
+  .dot { fill: var(--ink-3); stroke: var(--surface); stroke-width: 2; }
+  .dot-lead { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+  .zone { fill: var(--accent-wash); }
+  .zone-txt { fill: var(--accent-ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ---------- tables ---------- */
+
+  .t-wrap { overflow-x: auto; margin: 26px 0 0; border: 1px solid var(--rule); background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: 0.92rem; }
+  caption {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  th, td { padding: 11px 18px; text-align: left; vertical-align: top; }
+  thead th {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  tbody tr + tr td { border-top: 1px solid var(--rule-soft); }
+  tbody th { font-weight: 600; font-size: 0.95rem; }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tfoot td, tfoot th {
+    border-top: 1px solid var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  tfoot .num { color: var(--accent-ink); }
+  tr.lead th, tr.lead td { background: var(--accent-wash); }
+  tr.lead th { color: var(--accent-ink); }
+
+  /* ---------- pills ---------- */
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .pill.go { color: var(--good); }
+  .pill.hold { color: var(--warn); }
+  .pill.stop { color: var(--crit); }
+
+  /* ---------- phases ---------- */
+
+  .phases { display: flex; flex-direction: column; gap: 0; margin-top: 30px; }
+  .phase {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 34px;
+    padding: 32px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .phase:last-child { border-bottom: 1px solid var(--rule); }
+  .phase-key { display: flex; flex-direction: column; gap: 8px; }
+  .phase-note {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .phase-when { font-family: var(--display); font-size: 1.45rem; line-height: 1.15; }
+  .phase-spend { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .phase-body h3 { margin-top: 0; }
+  .phase-body p:last-child { margin-bottom: 0; }
+  .gate {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-size: 0.9rem;
+  }
+  .gate b { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 3px; }
+
+  /* ---------- names ---------- */
+
+  .names { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 26px; }
+  .name-card { background: var(--surface); border: 1px solid var(--rule); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 9px; }
+  .name-card .n {
+    font-family: var(--display);
+    font-size: 1.85rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .name-card .say { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--ink-3); }
+  .name-card p { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
+  .name-card .flag { font-size: 0.82rem; color: var(--warn); }
+
+  /* ---------- checklist ---------- */
+
+  .checks { list-style: none; padding: 0; margin: 26px 0 0; counter-reset: c; }
+  .checks li {
+    counter-increment: c;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    padding: 13px 0;
+    border-top: 1px solid var(--rule-soft);
+    margin: 0;
+    align-items: baseline;
+  }
+  .checks li::before {
+    content: counter(c, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--ink-3);
+  }
+  .checks li:first-child { border-top: 1px solid var(--rule); }
+  .checks .wk { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); display: block; margin-bottom: 2px; }
+
+  /* ---------- callout ---------- */
+
+  .callout {
+    background: var(--crit-wash);
+    border: 1px solid var(--crit);
+    padding: 20px 24px;
+    margin: 26px 0 0;
+    font-size: 0.94rem;
+  }
+  .callout h4 { color: var(--crit); margin-bottom: 8px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 18px 22px;
+    margin: 26px 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .note h4 { margin-bottom: 7px; }
+
+  /* ---------- sources ---------- */
+
+  .srcs { list-style: none; padding: 0; margin: 22px 0 0; column-count: 2; column-gap: 40px; }
+  .srcs li { break-inside: avoid; margin-bottom: 9px; font-size: 0.85rem; line-height: 1.45; }
+
+  footer {
+    margin-top: 76px;
+    padding-top: 26px;
+    border-top: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .masthead { padding-top: 60px; }
+    .phase { grid-template-columns: 1fr; gap: 16px; }
+    .srcs { column-count: 1; }
+    .thesis { padding: 26px 22px; }
+    .thesis .lede { font-size: 1.28rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<div class="doc">
+
+  <header class="masthead">
+    <p class="eyebrow">Venture blueprint &middot; Salt Lake City &middot; August 2026</p>
+    <h1>Sell the twenty minutes,<br><em>not the bottle</em></h1>
+    <p class="standfirst">A capital-light path into niche fragrance in Salt Lake City: lead with the event scent bar, let it fund the product line, and treat retail as the last step rather than the first.</p>
+    <div class="meta-row">
+      <span>Stage: <b>Idea</b></span>
+      <span>Constraint: <b>Capital</b></span>
+      <span>Phase 1 capital: <b>$3,500 to $7,000</b></span>
+      <span>First revenue: <b>Week 6 to 8</b></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The call</h2></div>
+    <div class="thesis col">
+      <p class="lede">Build the event scent bar first. Do not lease a storefront in year one.</p>
+      <p>The two ideas you described are not equally ready. A niche fragrance store in SLC now has an established first mover, and a proper retail build costs 10 to 20 times what the scent bar costs to stand up. The scent bar, by contrast, has a real local market, near-zero fixed cost, and gross margins in the 80s.</p>
+      <p>More usefully, the two businesses are not actually competitors for the same dollar. Solvi sells other people's perfume. The scent bar sells participation: the twenty minutes in which someone blends their own. That is a different product, sold to a different buyer (event hosts, not walk-ins), across a whole metro rather than one block of Pierpont Avenue.</p>
+      <p><b>The sequence:</b> events fund the house line, the house line earns the brand, and the brand eventually earns a room. Each stage pays for the next, so you never need outside capital you would struggle to raise at idea stage.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Two findings that changed the plan</h2></div>
+    <p class="col">These were not assumptions going in. Both turned up in research, and both move the recommendation.</p>
+    <div class="findings">
+      <div class="finding">
+        <span class="tag">First mover</span>
+        <h3>SLC already has the store you were going to open</h3>
+        <p><b>Solvi</b>, 337 Pierpont Ave, opened July 2025 and bills itself as Utah's first niche perfume boutique. Founder Maya Hall went from business plan to signed lease in a few months and did roughly 500 customers on opening day. She carries indie houses like Pearfat and Peosym.</p>
+        <p class="sting">A capital-tight, head-on retail launch against a funded incumbent with a year of goodwill is the weakest move on the board. <b>Treat Solvi as a channel partner, not a target.</b> They have foot traffic and no event arm. You would have an event arm and no foot traffic.</p>
+      </div>
+      <div class="finding">
+        <span class="tag">Closing window</span>
+        <h3>The Salt Palace goes dark in fall 2027</h3>
+        <p>The convention center closes for three years starting fall 2027 as part of a $1.8 billion downtown redevelopment, reopening around early 2031. It currently draws 375,000+ attendees a year across roughly 200 conventions, and specifically serves the direct-sales and MLM segment.</p>
+        <p class="sting">Your highest-value, counter-seasonal channel has a hard clock on it. <b>Build corporate relationships in the next 12 months</b>, while the buyers are still coming downtown, so the accounts survive the closure on their own momentum.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Four ways in, scored</h2></div>
+    <p class="col">Capital required against time to first revenue. For a founder whose binding constraint is cash, the bottom-left corner is the only sensible place to start.</p>
+
+    <figure>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 700 440" role="img" aria-labelledby="chart-t chart-d">
+          <title id="chart-t">Capital required versus time to first revenue for four entry routes</title>
+          <desc id="chart-d">The event scent bar needs about $5,000 and reaches first revenue in about one month. Public workshops need about $3,000 and about 1.5 months. A house product line needs about $14,000 and about 5 months. A leased retail store needs about $75,000 and about 10 months. Exact figures are given in the table below the chart.</desc>
+
+          <rect class="zone" x="70" y="286" width="215" height="94"></rect>
+          <text class="zone-txt" x="80" y="303">Capital-light, fast to revenue</text>
+
+          <line class="ax-grid" x1="70" y1="295" x2="660" y2="295"></line>
+          <line class="ax-grid" x1="70" y1="210" x2="660" y2="210"></line>
+          <line class="ax-grid" x1="70" y1="125" x2="660" y2="125"></line>
+          <line class="ax-grid" x1="70" y1="40"  x2="660" y2="40"></line>
+
+          <line class="ax-line" x1="70" y1="380" x2="660" y2="380"></line>
+          <line class="ax-line" x1="70" y1="40"  x2="70"  y2="380"></line>
+
+          <text class="ax-txt" x="62" y="384" text-anchor="end">0</text>
+          <text class="ax-txt" x="62" y="299" text-anchor="end">3</text>
+          <text class="ax-txt" x="62" y="214" text-anchor="end">6</text>
+          <text class="ax-txt" x="62" y="129" text-anchor="end">9</text>
+          <text class="ax-txt" x="62" y="44"  text-anchor="end">12</text>
+
+          <text class="ax-txt" x="70"  y="400" text-anchor="middle">$2k</text>
+          <text class="ax-txt" x="208" y="400" text-anchor="middle">$5k</text>
+          <text class="ax-txt" x="313" y="400" text-anchor="middle">$10k</text>
+          <text class="ax-txt" x="451" y="400" text-anchor="middle">$25k</text>
+          <text class="ax-txt" x="555" y="400" text-anchor="middle">$50k</text>
+          <text class="ax-txt" x="660" y="400" text-anchor="middle">$100k</text>
+
+          <text class="ax-title" x="365" y="425" text-anchor="middle">Capital to launch (log scale)</text>
+          <text class="ax-title" x="0" y="0" text-anchor="middle" transform="translate(20,210) rotate(-90)">Months to first revenue</text>
+
+          <circle class="dot" cx="131" cy="337" r="8"></circle>
+          <text class="pt-label" x="131" y="316" text-anchor="middle">Public workshops</text>
+          <text class="pt-sub"   x="131" y="330" text-anchor="middle">$3k &middot; 6 wks</text>
+
+          <circle class="dot-lead" cx="208" cy="352" r="11"></circle>
+          <text class="pt-label" x="228" y="349">Event scent bar</text>
+          <text class="pt-sub"   x="228" y="363">$5k &middot; 4 wks &middot; recommended</text>
+
+          <circle class="dot" cx="363" cy="238" r="8"></circle>
+          <text class="pt-label" x="383" y="235">House product line</text>
+          <text class="pt-sub"   x="383" y="249">$14k &middot; 5 mo</text>
+
+          <circle class="dot" cx="617" cy="97" r="8"></circle>
+          <text class="pt-label" x="601" y="82"  text-anchor="end">Leased retail store</text>
+          <text class="pt-sub"   x="601" y="96"  text-anchor="end">$75k &middot; 10 mo</text>
+        </svg>
+      </div>
+      <figcaption>Capital figures for the retail store, house line and small-batch equipment come from published startup-cost research (see sources). Scent bar and workshop figures are modelled from component costs; the itemised build is in section 06.</figcaption>
+    </figure>
+
+    <div class="t-wrap">
+      <table>
+        <caption>The four routes compared</caption>
+        <thead>
+          <tr>
+            <th scope="col">Route</th>
+            <th scope="col" class="num">Capital</th>
+            <th scope="col" class="num">To revenue</th>
+            <th scope="col">Gross margin</th>
+            <th scope="col">Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="lead">
+            <th scope="row">Event scent bar</th>
+            <td class="num">$3.5k to $7k</td>
+            <td class="num">4 to 8 wks</td>
+            <td>~84%</td>
+            <td><span class="pill go">Lead with this</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Public workshops</th>
+            <td class="num">$2k to $4k</td>
+            <td class="num">6 wks</td>
+            <td>~80%</td>
+            <td><span class="pill go">Run alongside</span></td>
+          </tr>
+          <tr>
+            <th scope="row">House product line</th>
+            <td class="num">$8k to $20k</td>
+            <td class="num">4 to 6 mo</td>
+            <td>65 to 75%</td>
+            <td><span class="pill hold">Phase 2</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Leased retail store</th>
+            <td class="num">$50k to $100k+</td>
+            <td class="num">9 to 12 mo</td>
+            <td>50 to 60%</td>
+            <td><span class="pill hold">Phase 3 at earliest</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Decanting designer brands</th>
+            <td class="num">&lt;$2k</td>
+            <td class="num">2 wks</td>
+            <td>~50%</td>
+            <td><span class="pill stop">Do not</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout col">
+      <h4>Why decanting is off the table</h4>
+      <p>Reselling decanted designer fragrance looks like the cheapest possible start, and it is the one route I would rule out entirely. First-sale doctrine protects resale of a genuine product in original condition. It does not protect you once the product has been repackaged in a way that degrades it, which is exactly what decanting into unsealed vials tends to do. Luxury houses have been actively pursuing tarnishment and false-affiliation claims on this. The economics are mediocre and the tail risk is a cease-and-desist against a business with no other revenue.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Why Utah is an unfair advantage</h2></div>
+    <p class="col">This matters more than it first appears. Most people starting a fragrance business are fighting for attention in a market that has to be taught what a top note is. You are not.</p>
+
+    <h3>The most scent-literate consumer base in the country</h3>
+    <p class="col">doTERRA is headquartered in Pleasant Grove, Young Living in Lehi. Add NuSkin, USANA, Nature's Sunshine and LifeVantage and the Wasatch Front holds the densest concentration of aroma and wellness direct-sales companies in the United States. doTERRA alone runs $2 billion-plus in revenue with 2,000+ US corporate staff.</p>
+    <p class="col">The practical consequence: a meaningful share of your local audience already owns a carrier oil, already knows what bergamot smells like, and has already paid money to smell something. You are not doing category education, which is the single most expensive thing a new fragrance brand normally has to fund.</p>
+    <p class="col"><b>And you have a credential most founders would not have.</b> Your own portfolio carries two doTERRA case studies. In a market this dense with essential-oil companies, that is a warm introduction to exactly the corporate buyers who book team experiences, and it is worth using early and explicitly.</p>
+
+    <h3>A wedding market that got expensive</h3>
+    <p class="col">Utah weddings used to run about half the national average. That is over. Salt Lake City now sees roughly 18,194 weddings a year at an average spend of $42,385, totalling $771 million annually. Statewide it is 40,455 weddings averaging $37,527, though the median of $19,205 tells you the distribution is heavily skewed and your buyer sits in the upper half.</p>
+
+    <div class="t-wrap">
+      <table>
+        <caption>Addressable demand, Salt Lake City</caption>
+        <thead>
+          <tr><th scope="col">Channel</th><th scope="col" class="num">Annual volume</th><th scope="col">Season</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Weddings (SLC metro)</th><td class="num">~18,194</td><td>May to Oct</td><td>$771M total spend; favours and guest experiences are a growing line item</td></tr>
+          <tr><th scope="row">Conventions (Salt Palace)</th><td class="num">~200</td><td>Year round</td><td>375k+ attendees; explicitly serves the direct-sales segment. Closes fall 2027</td></tr>
+          <tr><th scope="row">Corporate team experiences</th><td class="num">Unmeasured</td><td>Nov to Apr</td><td>Counter-seasonal to weddings. This is the balancing channel</td></tr>
+          <tr><th scope="row">Markets and pop-ups</th><td class="num">~24 dates</td><td>Year round</td><td>Urban Flea monthly, Downtown Farmers Market seasonal</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note col">
+      <h4>Seasonality is the thing that kills solo event businesses</h4>
+      <p>Utah weddings cluster hard into May through October. If weddings are your only channel, you will have five profitable months and a winter with no income. Corporate bookings, holiday markets (Urban Flea moves indoors November through April), Valentine's and Mother's Day are not side quests. They are what makes the annual number work. Build the corporate offer in year one, not year two.</p>
+    </div>
+
+    <h3>The category itself is moving your way</h3>
+    <p class="col">Niche fragrance is projected at $4.85 billion in 2026 and compounding at roughly 9.1% a year, against 2.69% for mass-market fragrance. The US niche segment has grown about 27%. You are entering a fast lane of a slow industry.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>What one event actually earns</h2></div>
+    <p class="col">Benchmarks from operators nationally: packages start around $25 per guest, minimums run $1,250 to $3,500, and one published package sits at $2,900 for 10ml keepsakes for up to 100 guests. The model below prices a 60-guest wedding at $2,400, which is defensibly mid-market for a new operator.</p>
+
+    <div class="t-wrap">
+      <table>
+        <caption>Modelled unit economics, 60-guest wedding scent bar</caption>
+        <thead>
+          <tr><th scope="col">Line</th><th scope="col">Basis</th><th scope="col" class="num">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Package revenue</th><td>Flat fee, 3 hours, 60 keepsake bottles</td><td class="num">$2,400</td></tr>
+          <tr><td colspan="3" style="padding-top:16px;padding-bottom:4px;color:var(--ink-3);font-family:var(--mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;">Direct cost</td></tr>
+          <tr><th scope="row">Bottle, cap, atomiser</th><td>60 &times; $1.40</td><td class="num">$84</td></tr>
+          <tr><th scope="row">Oils and carrier base</th><td>60 &times; $1.10</td><td class="num">$66</td></tr>
+          <tr><th scope="row">Label and note card</th><td>60 &times; $0.25</td><td class="num">$15</td></tr>
+          <tr><th scope="row">Bag or box</th><td>60 &times; $0.45</td><td class="num">$27</td></tr>
+          <tr><th scope="row">Consumables</th><td>Blotters, droppers, funnels, wipes</td><td class="num">$35</td></tr>
+          <tr><th scope="row">Travel</th><td>40 miles round trip</td><td class="num">$28</td></tr>
+          <tr><th scope="row">Second attendant</th><td>4 hrs at $25 loaded</td><td class="num">$100</td></tr>
+          <tr><th scope="row">Linens and misc</th><td></td><td class="num">$20</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Gross profit</th><td>84.4% margin, before owner's time</td><td class="num">$2,025</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="col" style="margin-top:26px;">At that margin the entire Phase 1 kit pays for itself in <b>two to four events</b>. Thirty events a year, which is about five a month across a six-month wedding season, produces roughly <b>$60,000 of gross profit</b> before your own labour. That is a credible side-business ceiling for one operator working weekends.</p>
+
+    <div class="t-wrap">
+      <table>
+        <caption>The rest of the offer ladder</caption>
+        <thead>
+          <tr><th scope="col">Format</th><th scope="col" class="num">Price</th><th scope="col" class="num">Direct cost</th><th scope="col" class="num">Gross profit</th><th scope="col">Why it exists</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Public workshop, 12 seats</th><td class="num">$95 / seat</td><td class="num">~$222</td><td class="num">~$918</td><td>Fills weeknights, builds the mailing list, cheap to test scents on</td></tr>
+          <tr><th scope="row">Corporate team session, 25 people</th><td class="num">$3,500 flat</td><td class="num">~$310</td><td class="num">~$3,190</td><td>Weekday, off-season, highest value per hour</td></tr>
+          <tr><th scope="row">Wedding bar, 60 guests</th><td class="num">$2,400</td><td class="num">~$375</td><td class="num">~$2,025</td><td>Core product, peak season</td></tr>
+          <tr><th scope="row">Market booth, one date</th><td class="num">Variable</td><td class="num">~$125 booth</td><td class="num">Lead gen</td><td>Run it to collect bookings, not to clear inventory</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note col">
+      <h4>On these numbers</h4>
+      <p>Prices, booth fees, licence fees, insurance and startup ranges are sourced and linked at the end. Per-unit component costs (bottles, oils, packaging) are my estimates from supplier ranges rather than quotes, because volume pricing is quote-driven and the real number depends on your order size. Get three quotes before you commit to a price list. If your true per-guest cost lands at $5 instead of $3.20, the 60-guest event still clears 80% margin, so the conclusion holds even if the inputs move.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>The Phase 1 kit</h2></div>
+    <p class="col">Everything you need to take the first paid booking. Nothing here is speculative inventory.</p>
+
+    <div class="t-wrap">
+      <table>
+        <caption>Itemised launch spend</caption>
+        <thead>
+          <tr><th scope="col">Item</th><th scope="col">Detail</th><th scope="col" class="num">Low</th><th scope="col" class="num">High</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Blending equipment</th><td>0.01g scale, glassware, droppers, funnels, blotters, storage</td><td class="num">$400</td><td class="num">$900</td></tr>
+          <tr><th scope="row">Aroma materials</th><td>24 to 30 pre-diluted accords in families, not raw isolates</td><td class="num">$600</td><td class="num">$1,200</td></tr>
+          <tr><th scope="row">Packaging, first 300 units</th><td>Bottles, caps, labels, bags</td><td class="num">$900</td><td class="num">$1,400</td></tr>
+          <tr><th scope="row">Bar build</th><td>Table, linens, trays, lighting, signage, transport cases</td><td class="num">$700</td><td class="num">$1,500</td></tr>
+          <tr><th scope="row">Licensing</th><td>SLC business licence $150 + $6/employee; home occupation permit $110.74 + $75 licence if operating from home</td><td class="num">$150</td><td class="num">$340</td></tr>
+          <tr><th scope="row">Insurance</th><td>Annual general liability, roughly $265 to $810/yr; $49 per event if you would rather start per-show</td><td class="num">$265</td><td class="num">$810</td></tr>
+          <tr><th scope="row">Entity and legal</th><td>Utah LLC filing, contract template, verify current state fee</td><td class="num">$150</td><td class="num">$500</td></tr>
+          <tr><th scope="row">Brand and web</th><td>Domain, booking flow, photography. You build this yourself</td><td class="num">$100</td><td class="num">$600</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td>Before contingency</td><td class="num">$3,265</td><td class="num">$7,250</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="col" style="margin-top:26px;">Two deliberate omissions. There is no inventory line, because at this stage you buy components against booked events rather than ahead of them. And there is no marketing line, because your first ten bookings should come from your own network, two market dates and a partnership conversation with Solvi, not from ad spend.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Regulation: the three things that actually bite</h2></div>
+
+    <h3>1. Alcohol, and how to avoid the whole problem</h3>
+    <p class="col">This is the trap most people do not see coming. Alcohol-based perfume uses specially denatured spirits, and buying those commercially requires an industrial alcohol user permit from the TTB. Your supplier legally cannot ship to you until they hold a copy of that permit. On top of the permit you owe formula approval (Form 5150.19) unless your article falls under a general-use formula, and an annual activity report (Form 5150.18) for the fiscal year running July to June.</p>
+    <p class="col"><b>Launch oil-based and none of that applies.</b> Roll-ons and oil concentrates in a jojoba or fractionated coconut base sidestep the federal alcohol regime entirely. They also travel better, cannot spill catastrophically on a venue's linens, and are not flammable, which quietly makes venue conversations easier. Reported thresholds put personal-use purchases under about five gallons a year outside the permit requirement, but that figure comes from hobbyist sources rather than TTB directly, so confirm it with the National Revenue Center before relying on it commercially.</p>
+    <p class="col">Revisit alcohol-based formats in Phase 2, as a deliberate project with the permit filed in advance, not as something you discover mid-season.</p>
+
+    <h3>2. MoCRA, and the exemption you probably qualify for</h3>
+    <p class="col">Under the Modernization of Cosmetics Regulation Act, businesses averaging under $1 million in annual US cosmetic sales across the preceding three years are exempt from facility registration, product listing, and forthcoming GMP rules, and need keep adverse-event records for three years rather than six. FDA began active enforcement in 2026, so this is not theoretical.</p>
+    <p class="col">Two cautions. The exemption is lost <b>entirely</b> if you make even one product in the excluded categories: anything contacting the mucous membrane of the eye, injectables, products for internal use, or anything altering appearance for more than 24 hours. Nothing in a fragrance line should go near those, but if you ever extend into cosmetics proper, check first. And the exemption covers registration, not labelling.</p>
+
+    <h3>3. Labelling, which is not exempt</h3>
+    <p class="col">Every bottle that leaves your hands needs: a statement of identity, net quantity of contents on the principal display panel in the lower 30%, the responsible firm's name and place of business, and an ingredient declaration in descending order of predominance using INCI names, with sub-1% ingredients in any order after those above 1%. Fragrance components can generally be declared collectively as "fragrance", though MoCRA will require named allergen disclosure once FDA finalises that rule, so design your label with room to grow.</p>
+    <p class="col">This applies to event keepsakes too. A 10ml bottle a guest takes home is a cosmetic product being distributed, not a party favour exempt from the rules. Build a compliant label template once and reuse it.</p>
+
+    <div class="note col">
+      <h4>Also worth handling early</h4>
+      <p><b>Sales tax:</b> Salt Lake City's combined rate starts at 8.45%, but the city spans five jurisdictions ranging 7.95% to 9.55%. Since you will be charging at venues across the metro, rate is destination-dependent. Register with the Utah State Tax Commission before your first event.<br><br><b>Insurance:</b> most venues will ask for a certificate of insurance naming them as additional insured. Annual general liability at $265 to $810 beats per-event cover once you pass roughly five events a year, and it makes you look like a real vendor when a coordinator asks.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Positioning and names</h2></div>
+    <p class="col">You are at idea stage, so here is a starting position and four name candidates. The positioning matters more than the name.</p>
+
+    <div class="thesis col" style="border-left-color:var(--support);">
+      <p style="margin-bottom:0;"><b>Positioning:</b> Solvi curates fragrance made by other people. You make fragrance with the person wearing it. The product is not a bottle, it is the memory of an evening, and the bottle is the receipt. That framing sets your price against event entertainment and favours, where a $40-per-guest experience is unremarkable, rather than against retail perfume, where it looks expensive.</p>
+    </div>
+
+    <div class="names">
+      <div class="name-card">
+        <span class="n">Oquirrh</span>
+        <span class="say">OH-ker &middot; the range west of the valley</span>
+        <p>Deeply local, phonetically strange in the way strong fragrance brands often are, and impossible to confuse with anything else. Rewards the person who learns to say it.</p>
+        <p class="flag">Risk: people cannot spell it to search for it. Needs the domain and handle to match exactly.</p>
+      </div>
+      <div class="name-card">
+        <span class="n">North Arm</span>
+        <span class="say">the pink half of the Great Salt Lake</span>
+        <p>The strongest of the four. Spare, evocative, quietly local, and it hands you a brand colour that is factually true: the lake's north arm really is rose-coloured. Easy to say, spell and search.</p>
+      </div>
+      <div class="name-card">
+        <span class="n">Saltaire</span>
+        <span class="say">the 1893 lakeside pavilion</span>
+        <p>Reads as "salt air", which is already an olfactory description, and carries genuine local history.</p>
+        <p class="flag">Conflict: Saltaire Brewing already operates in Utah. Likely too close to clear. Listed because the idea behind it is right even if this execution is not.</p>
+      </div>
+      <div class="name-card">
+        <span class="n">Inversion</span>
+        <span class="say">what the valley does every winter</span>
+        <p>A knowing local joke, and a real term in chemistry. Memorable and a little sharp.</p>
+        <p class="flag">Risk: inversions are genuinely unpleasant. You would be naming a scent brand after bad air.</p>
+      </div>
+    </div>
+
+    <p class="col" style="margin-top:26px;"><b>Architecture:</b> keep one protectable house name and one descriptive service name beneath it, for example <i>North Arm</i> as the brand and <i>The North Arm Scent Bar</i> as the event offer. Descriptive service names are hard to protect on their own but easy for a wedding coordinator to understand, so you want both jobs done by different words.</p>
+
+    <div class="callout col">
+      <h4>Before you commit to any name</h4>
+      <p>Run a USPTO search, check the Utah Division of Corporations business name database, and confirm the .com and the Instagram handle are free, in that order and on the same day. Names fail late and expensively. Do this before you print a single label.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>The build, in three notes</h2></div>
+    <p class="col">A fragrance is composed in three layers: the top note you smell first and which burns off fastest, the heart that carries the body of it, and the base that is still there hours later. The business is built the same way, and the analogy is load-bearing rather than decorative. Each phase has a gate. Do not fund the next one until you clear it.</p>
+
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-key">
+          <span class="phase-note">Top note</span>
+          <span class="phase-when">Weeks 1 to 8</span>
+          <span class="phase-spend">$3.5k to $7k &middot; Phase 1</span>
+        </div>
+        <div class="phase-body">
+          <h3>Stand up the scent bar</h3>
+          <p>Entity, licence, insurance, name cleared. Build the kit. Develop eight to ten pre-blended accord families rather than a wall of raw materials, because guided choice produces better guest outcomes and far fewer bad blends than open access does. Shoot one styled table setup. Build a one-page booking site with real pricing on it, since coordinators filter out vendors who hide prices.</p>
+          <p>Book your first three events from your own network at a deliberate discount in exchange for photography rights and a testimonial. Take one market date to collect leads.</p>
+          <div class="gate"><b>Gate 1, end of month 3</b>Three paid events completed and photographed. If you cannot book three, the offer or the price is wrong. Fix that before buying any more inventory.</div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-key">
+          <span class="phase-note">Heart</span>
+          <span class="phase-when">Months 3 to 12</span>
+          <span class="phase-spend">Funded by revenue &middot; Phase 2</span>
+        </div>
+        <div class="phase-body">
+          <h3>Book, systemise, and start the house line</h3>
+          <p>Get onto The Knot and Zola, and into two or three wedding-planner referral relationships, which is where the volume actually comes from. Launch the corporate offer specifically at the direct-sales and tech employers on the Wasatch Front, using your doTERRA work as the credential. Start monthly public workshops to fill weeknights and grow the list.</p>
+          <p>Open the partnership conversation with Solvi: you run scent bar nights in their space, they get events without building an event arm, you get their foot traffic and credibility. Then develop three to five signature fragrances of your own and sell them at events and markets, which is where the product line begins without a retail lease.</p>
+          <p>Train a second blender by roughly your fifteenth event. A business where every booking requires you personally cannot grow and cannot take a weekend off.</p>
+          <div class="gate"><b>Gate 2, month 12</b>$40k+ gross profit and at least a quarter of bookings arriving inbound rather than chased. If inbound is near zero, this is a side business, not a company. That is a fine outcome, but do not sign a lease on it.</div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-key">
+          <span class="phase-note">Base</span>
+          <span class="phase-when">Months 12 to 30</span>
+          <span class="phase-spend">$50k+ &middot; Phase 3, conditional</span>
+        </div>
+        <div class="phase-body">
+          <h3>Only now, a room</h3>
+          <p>If and only if you clear Gate 2, consider physical space, and consider it as a studio and atelier rather than a shop: a blending room that hosts workshops and private appointments, with retail as a secondary use. That model monetises square footage through booked sessions rather than footfall, which is a far more forgiving economic model for a first lease and does not put you head to head with an established retailer.</p>
+          <p>Sugar House asking rents run around $30 per square foot, and published build-outs for fragrance retail run to about $40,000 on their own, so treat any lease conversation as a $50,000-plus decision even in a modest space.</p>
+          <div class="gate"><b>Gate 3, before signing anything</b>Eighteen months of trailing data, a $120k+ revenue run rate, and a genuine waitlist for workshops. A waitlist is the only honest evidence that a room would be full.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">10</span><h2>First thirty days</h2></div>
+    <ol class="checks">
+      <li><span><span class="wk">Week 1</span>Shortlist three names. Run USPTO, Utah Division of Corporations, domain and Instagram checks on all three in one sitting. Pick the one that clears everywhere.</span></li>
+      <li><span><span class="wk">Week 1</span>Form the Utah LLC. Register with the Utah State Tax Commission for sales tax.</span></li>
+      <li><span><span class="wk">Week 2</span>Request quotes from three packaging suppliers for 300 and 1,000 units of 10ml bottles with caps. This single number drives your whole price list.</span></li>
+      <li><span><span class="wk">Week 2</span>Buy the blending kit and a starter set of pre-diluted accords. Bind general liability cover.</span></li>
+      <li><span><span class="wk">Week 3</span>Blend eight to ten accord families. Test them on twelve people who will tell you the truth. Cut the two nobody picks.</span></li>
+      <li><span><span class="wk">Week 3</span>Apply for the SLC business licence, plus the home occupation permit if you are operating from home.</span></li>
+      <li><span><span class="wk">Week 4</span>Build the booking page with published pricing. Shoot the styled table. Write the compliant label template once.</span></li>
+      <li><span><span class="wk">Week 4</span>Email Solvi about a partnership night. Book one Urban Flea date. Offer three discounted events to your network in exchange for photos and testimonials.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">11</span><h2>What could go wrong</h2></div>
+    <div class="t-wrap">
+      <table>
+        <caption>Risks, ranked by how much they should worry you</caption>
+        <thead>
+          <tr><th scope="col">Risk</th><th scope="col">Severity</th><th scope="col">What to do about it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Seasonal collapse in Q1</th>
+            <td><span class="pill stop">High</span></td>
+            <td>Structurally certain, not speculative. Corporate and workshops must be live before your first winter, or you will have five earning months a year.</td>
+          </tr>
+          <tr>
+            <th scope="row">Key-person dependency</th>
+            <td><span class="pill stop">High</span></td>
+            <td>Every booking is you. Train a second blender by event 15 and document the accord recipes so a session can run without you.</td>
+          </tr>
+          <tr>
+            <th scope="row">Solvi launches an event arm</th>
+            <td><span class="pill hold">Medium</span></td>
+            <td>They have the brand and the foot traffic to do it. Get to them first with a partnership rather than waiting to compete.</td>
+          </tr>
+          <tr>
+            <th scope="row">Salt Palace closure, fall 2027</th>
+            <td><span class="pill hold">Medium</span></td>
+            <td>Dated and certain. Build corporate relationships that outlast the venue, and do not let convention work become more than a third of revenue.</td>
+          </tr>
+          <tr>
+            <th scope="row">MLM sector contraction</th>
+            <td><span class="pill hold">Medium</span></td>
+            <td>doTERRA cut a significant share of its workforce in 2024. The direct-sales corporate channel is real but not stable. Do not build the plan on it alone.</td>
+          </tr>
+          <tr>
+            <th scope="row">Guest dissatisfaction with their own blend</th>
+            <td><span class="pill hold">Medium</span></td>
+            <td>The failure mode nobody plans for. Guided accord families rather than open raw materials, plus a staffed bar, keeps bad outcomes rare.</td>
+          </tr>
+          <tr>
+            <th scope="row">Component costs above model</th>
+            <td><span class="pill go">Low</span></td>
+            <td>At 84% modelled margin there is a lot of room. Even at $5 per guest instead of $3.20 the event clears 80%.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Sources</h2></div>
+    <p class="col">Market, regulatory and cost figures cited above. Component-level unit costs are modelled estimates and are flagged as such in section 05.</p>
+    <ul class="srcs">
+      <li><a href="https://www.glossy.co/beauty/from-salt-lake-city-to-atlanta-why-niche-perfume-stores-are-popping-up-across-the-country/">Glossy, why niche perfume stores are opening across the country (Solvi)</a></li>
+      <li><a href="https://sniffsolvi.com/">Solvi, indie scent boutique</a></li>
+      <li><a href="https://www.fox13now.com/the-place/find-your-own-unique-scent-at-this-niche-perfume-store-in-downtown-salt-lake-city">Fox 13, niche perfume store in downtown SLC</a></li>
+      <li><a href="https://www.ksl.com/article/51505952/salt-palace-to-fully-close-for-3-years-when-redevelopment-begins-in-2027">KSL, Salt Palace to close three years from 2027</a></li>
+      <li><a href="https://www.visitsaltlake.com/salt-palace-convention-center/">Visit Salt Lake, Salt Palace Convention Center</a></li>
+      <li><a href="https://wedding.report/index.cfm/action/wedding_statistics/view/market/id/41620/idtype/m/location/Salt_Lake_City__UT/">The Wedding Report, Salt Lake City market statistics</a></li>
+      <li><a href="https://www.axios.com/local/salt-lake-city/2026/06/01/utah-weddings-no-longer-cheap">Axios Salt Lake City, Utah weddings no longer cheap</a></li>
+      <li><a href="https://www.ttb.gov/business-central/requirements-new-dealers-sda">TTB, requirements for users and dealers of specially denatured alcohol</a></li>
+      <li><a href="https://www.ttb.gov/scientific-services-division/npl-sds">TTB, specially denatured spirits</a></li>
+      <li><a href="https://www.fda.gov/cosmetics/resources-industry-cosmetics/small-businesses-homemade-cosmetics-fact-sheet">FDA, small businesses and homemade cosmetics fact sheet</a></li>
+      <li><a href="https://www.registrarcorp.com/blog/cosmetics/mocra/mocra-exemptions/">Registrar Corp, MoCRA small business exemptions</a></li>
+      <li><a href="https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/summary-cosmetics-labeling-requirements">FDA, summary of cosmetics labeling requirements</a></li>
+      <li><a href="https://www.slc.gov/Finance/business-licensing/application-process/">Salt Lake City, business licence application process</a></li>
+      <li><a href="https://www.avalara.com/us/en/taxrates/state-rates/utah/cities/salt-lake-city.html">Avalara, Salt Lake City sales tax rates 2026</a></li>
+      <li><a href="https://www.loeb.com/en/insights/passle/2025/11/fragrance-fakes--decanting-dilemmas-how-luxury-brands-can-defend-their-scents">Loeb &amp; Loeb, fragrance fakes and decanting dilemmas</a></li>
+      <li><a href="https://www.actinsurance.com/vendor-insurance">ACT Insurance, vendor liability cover</a></li>
+      <li><a href="https://www.insuranceopedia.com/business-insurance/craft-vendor-insurance">Insuranceopedia, craft vendor insurance costs 2026</a></li>
+      <li><a href="https://www.fleamarketslc.com/vendors">Urban Flea Market, vendor information</a></li>
+      <li><a href="https://www.slcfarmersmarket.org/howtoapply/farmers-growers">Downtown Farmers Market SLC, vendor application</a></li>
+      <li><a href="https://gavinluxe.com/pages/the-haus-bar-by-gavin-luxe-mobile-perfume-experience-custom-fragrance-bar">Gavin Luxe, mobile perfume bar packages</a></li>
+      <li><a href="https://amirscentbar.com/pages/event">Amir Scent Bar, event package pricing</a></li>
+      <li><a href="https://classbento.com/perfume-making-classes">ClassBento, perfume making class pricing</a></li>
+      <li><a href="https://www.packamor.com/blogs/knowledge-hub/equipment-needed-start-perfume-business">Packamor, equipment needed to start a perfume business</a></li>
+      <li><a href="https://financialmodelslab.com/blogs/startup-costs/perfume-retail-store">Financial Models Lab, perfume retail store startup costs</a></li>
+      <li><a href="https://www.scento.com/blog/niche-perfume-statistics-2026-market-size-growth-top-brands">Scento, niche perfume market statistics 2026</a></li>
+      <li><a href="https://www.mordorintelligence.com/industry-reports/fragrance-and-perfume-market">Mordor Intelligence, fragrance and perfume market</a></li>
+      <li><a href="https://business.utah.gov/news/essential-oils-company-partners-state/">Utah Governor's Office of Economic Opportunity, doTERRA state partnership</a></li>
+      <li><a href="https://www.sltrib.com/news/business/2024/05/13/one-utahs-biggest-wellness/">Salt Lake Tribune, doTERRA workforce reduction</a></li>
+      <li><a href="https://www.loopnet.com/search/retail-space/sugar-house-salt-lake-city-ut/for-lease/">LoopNet, Sugar House retail space for lease</a></li>
+      <li><a href="https://shop.perfumersapprentice.com/">The Perfumer's Apprentice, materials and bases</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Scent venture blueprint</span>
+    <span>Salt Lake City &middot; August 2026</span>
+    <span>Figures sourced except where marked modelled</span>
+  </footer>
+
+</div>
