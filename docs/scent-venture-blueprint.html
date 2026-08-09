@@ -365,20 +365,6 @@
   }
   .gate b { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 3px; }
 
-  /* ---------- names ---------- */
-
-  .names { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 26px; }
-  .name-card { background: var(--surface); border: 1px solid var(--rule); padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 9px; }
-  .name-card .n {
-    font-family: var(--display);
-    font-size: 1.85rem;
-    line-height: 1;
-    letter-spacing: 0.01em;
-  }
-  .name-card .say { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--ink-3); }
-  .name-card p { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
-  .name-card .flag { font-size: 0.82rem; color: var(--warn); }
-
   /* ---------- checklist ---------- */
 
   .checks { list-style: none; padding: 0; margin: 26px 0 0; counter-reset: c; }
@@ -654,6 +640,7 @@
   <section>
     <div class="sec-head"><span class="sec-num">05</span><h2>What one event actually earns</h2></div>
     <p class="col">Benchmarks from operators nationally: packages start around $25 per guest, minimums run $1,250 to $3,500, and one published package sits at $2,900 for 10ml keepsakes for up to 100 guests. The model below prices a 60-guest wedding at $2,400, which is defensibly mid-market for a new operator.</p>
+    <p class="col">One framing note, because it decides your price more than anything else in this document: you are quoting against event entertainment and favours, not against retail perfume. At $40 a head an experience is unremarkable. A $40 bottle looks expensive. Same money, and the comparison you invite determines which one the buyer hears.</p>
 
     <div class="t-wrap">
       <table>
@@ -720,7 +707,7 @@
           <tr><th scope="row">Licensing</th><td>SLC business licence $150 + $6/employee; home occupation permit $110.74 + $75 licence if operating from home</td><td class="num">$150</td><td class="num">$340</td></tr>
           <tr><th scope="row">Insurance</th><td>Annual general liability, roughly $265 to $810/yr; $49 per event if you would rather start per-show</td><td class="num">$265</td><td class="num">$810</td></tr>
           <tr><th scope="row">Entity and legal</th><td>Utah LLC filing, contract template, verify current state fee</td><td class="num">$150</td><td class="num">$500</td></tr>
-          <tr><th scope="row">Brand and web</th><td>Domain, booking flow, photography. You build this yourself</td><td class="num">$100</td><td class="num">$600</td></tr>
+          <tr><th scope="row">Booking page and photos</th><td>A page with prices on it and images of a real event. Functional, not a brand exercise. You build it yourself</td><td class="num">$100</td><td class="num">$600</td></tr>
         </tbody>
         <tfoot>
           <tr><th scope="row">Total</th><td>Before contingency</td><td class="num">$3,265</td><td class="num">$7,250</td></tr>
@@ -754,49 +741,7 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">08</span><h2>Positioning and names</h2></div>
-    <p class="col">You are at idea stage, so here is a starting position and four name candidates. The positioning matters more than the name.</p>
-
-    <div class="thesis col" style="border-left-color:var(--support);">
-      <p style="margin-bottom:0;"><b>Positioning:</b> Solvi curates fragrance made by other people. You make fragrance with the person wearing it. The product is not a bottle, it is the memory of an evening, and the bottle is the receipt. That framing sets your price against event entertainment and favours, where a $40-per-guest experience is unremarkable, rather than against retail perfume, where it looks expensive.</p>
-    </div>
-
-    <div class="names">
-      <div class="name-card">
-        <span class="n">Oquirrh</span>
-        <span class="say">OH-ker &middot; the range west of the valley</span>
-        <p>Deeply local, phonetically strange in the way strong fragrance brands often are, and impossible to confuse with anything else. Rewards the person who learns to say it.</p>
-        <p class="flag">Risk: people cannot spell it to search for it. Needs the domain and handle to match exactly.</p>
-      </div>
-      <div class="name-card">
-        <span class="n">North Arm</span>
-        <span class="say">the pink half of the Great Salt Lake</span>
-        <p>The strongest of the four. Spare, evocative, quietly local, and it hands you a brand colour that is factually true: the lake's north arm really is rose-coloured. Easy to say, spell and search.</p>
-      </div>
-      <div class="name-card">
-        <span class="n">Saltaire</span>
-        <span class="say">the 1893 lakeside pavilion</span>
-        <p>Reads as "salt air", which is already an olfactory description, and carries genuine local history.</p>
-        <p class="flag">Conflict: Saltaire Brewing already operates in Utah. Likely too close to clear. Listed because the idea behind it is right even if this execution is not.</p>
-      </div>
-      <div class="name-card">
-        <span class="n">Inversion</span>
-        <span class="say">what the valley does every winter</span>
-        <p>A knowing local joke, and a real term in chemistry. Memorable and a little sharp.</p>
-        <p class="flag">Risk: inversions are genuinely unpleasant. You would be naming a scent brand after bad air.</p>
-      </div>
-    </div>
-
-    <p class="col" style="margin-top:26px;"><b>Architecture:</b> keep one protectable house name and one descriptive service name beneath it, for example <i>North Arm</i> as the brand and <i>The North Arm Scent Bar</i> as the event offer. Descriptive service names are hard to protect on their own but easy for a wedding coordinator to understand, so you want both jobs done by different words.</p>
-
-    <div class="callout col">
-      <h4>Before you commit to any name</h4>
-      <p>Run a USPTO search, check the Utah Division of Corporations business name database, and confirm the .com and the Instagram handle are free, in that order and on the same day. Names fail late and expensively. Do this before you print a single label.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="sec-num">09</span><h2>The build, in three notes</h2></div>
+    <div class="sec-head"><span class="sec-num">08</span><h2>The build, in three notes</h2></div>
     <p class="col">A fragrance is composed in three layers: the top note you smell first and which burns off fastest, the heart that carries the body of it, and the base that is still there hours later. The business is built the same way, and the analogy is load-bearing rather than decorative. Each phase has a gate. Do not fund the next one until you clear it.</p>
 
     <div class="phases">
@@ -808,7 +753,7 @@
         </div>
         <div class="phase-body">
           <h3>Stand up the scent bar</h3>
-          <p>Entity, licence, insurance, name cleared. Build the kit. Develop eight to ten pre-blended accord families rather than a wall of raw materials, because guided choice produces better guest outcomes and far fewer bad blends than open access does. Shoot one styled table setup. Build a one-page booking site with real pricing on it, since coordinators filter out vendors who hide prices.</p>
+          <p>Entity, licence, insurance. Build the kit. Develop eight to ten pre-blended accord families rather than a wall of raw materials, because guided choice produces better guest outcomes and far fewer bad blends than open access does. Shoot one styled table setup. Build a one-page booking site with real pricing on it, since coordinators filter out vendors who hide prices.</p>
           <p>Book your first three events from your own network at a deliberate discount in exchange for photography rights and a testimonial. Take one market date to collect leads.</p>
           <div class="gate"><b>Gate 1, end of month 3</b>Three paid events completed and photographed. If you cannot book three, the offer or the price is wrong. Fix that before buying any more inventory.</div>
         </div>
@@ -846,21 +791,27 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">10</span><h2>First thirty days</h2></div>
+    <div class="sec-head"><span class="sec-num">09</span><h2>First thirty days</h2></div>
+    <p class="col">Demand first. Nothing here commits real money until week three, and week three only happens if week two produces a yes.</p>
     <ol class="checks">
-      <li><span><span class="wk">Week 1</span>Shortlist three names. Run USPTO, Utah Division of Corporations, domain and Instagram checks on all three in one sitting. Pick the one that clears everywhere.</span></li>
-      <li><span><span class="wk">Week 1</span>Form the Utah LLC. Register with the Utah State Tax Commission for sales tax.</span></li>
-      <li><span><span class="wk">Week 2</span>Request quotes from three packaging suppliers for 300 and 1,000 units of 10ml bottles with caps. This single number drives your whole price list.</span></li>
-      <li><span><span class="wk">Week 2</span>Buy the blending kit and a starter set of pre-diluted accords. Bind general liability cover.</span></li>
-      <li><span><span class="wk">Week 3</span>Blend eight to ten accord families. Test them on twelve people who will tell you the truth. Cut the two nobody picks.</span></li>
-      <li><span><span class="wk">Week 3</span>Apply for the SLC business licence, plus the home occupation permit if you are operating from home.</span></li>
-      <li><span><span class="wk">Week 4</span>Build the booking page with published pricing. Shoot the styled table. Write the compliant label template once.</span></li>
-      <li><span><span class="wk">Week 4</span>Email Solvi about a partnership night. Book one Urban Flea date. Offer three discounted events to your network in exchange for photos and testimonials.</span></li>
+      <li><span><span class="wk">Week 1</span>Talk to eight wedding planners and venue coordinators in the SLC metro. Not to sell: to ask what guest experiences they currently book, what those cost, and what they would need to see before recommending a new vendor.</span></li>
+      <li><span><span class="wk">Week 1</span>Get three packaging quotes for 300 and 1,000 units of 10ml bottles with caps. This one number sets your whole price list, and you cannot price the offer without it.</span></li>
+      <li><span><span class="wk">Week 2</span>Write the offer on one page: what happens at the table, how long, what the guest leaves with, what it costs. No logo, no name, no website. A price and a description.</span></li>
+      <li><span><span class="wk">Week 2</span>Take that page back to the warmest three planners and ask directly whether they would book it, and at what price they would stop hesitating.</span></li>
+      <li><span><span class="wk">Week 3</span>Only if you have a verbal yes: buy the blending kit and a starter set of pre-diluted accords. This is the first real money.</span></li>
+      <li><span><span class="wk">Week 3</span>Blend eight to ten accord families. Test on twelve people who will tell you the truth. Cut the two nobody picks.</span></li>
+      <li><span><span class="wk">Week 4</span>Run one free or heavily discounted event for someone in your network, in exchange for photographs and a testimonial. This is your portfolio and your rehearsal at the same time.</span></li>
+      <li><span><span class="wk">Week 4</span>Email Solvi about a partnership night. Book one Urban Flea date to collect leads.</span></li>
     </ol>
+    <div class="note col">
+      <h4>Deliberately not in the first thirty days</h4>
+      <p>No name, no logo, no brand identity, no website. None of it is load-bearing for a first booking, and all of it is a comfortable way to feel productive without finding out whether anyone will pay you. A wedding coordinator will book a competent vendor with a plain email address; they will not book a beautiful brand with no photographs of a real event.</p>
+      <p>The entity, licence, insurance and compliant labelling in sections 06 and 07 are different: those are legally required before you take money or hand a guest a bottle. Do them in week three alongside the kit, once you know you have something to license. Naming becomes genuinely urgent at exactly one point, when you register the entity and print your first labels, and by then you will have run real events and will name it far better than you could today.</p>
+    </div>
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">11</span><h2>What could go wrong</h2></div>
+    <div class="sec-head"><span class="sec-num">10</span><h2>What could go wrong</h2></div>
     <div class="t-wrap">
       <table>
         <caption>Risks, ranked by how much they should worry you</caption>
@@ -909,7 +860,7 @@
   </section>
 
   <section>
-    <div class="sec-head"><span class="sec-num">12</span><h2>Sources</h2></div>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Sources</h2></div>
     <p class="col">Market, regulatory and cost figures cited above. Component-level unit costs are modelled estimates and are flagged as such in section 05.</p>
     <ul class="srcs">
       <li><a href="https://www.glossy.co/beauty/from-salt-lake-city-to-atlanta-why-niche-perfume-stores-are-popping-up-across-the-country/">Glossy, why niche perfume stores are opening across the country (Solvi)</a></li>
