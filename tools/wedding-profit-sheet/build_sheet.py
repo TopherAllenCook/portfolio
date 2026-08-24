@@ -224,7 +224,7 @@ A_FED        = f"{A}$B$40"; A_STATE = f"{A}$B$41"; A_QBI = f"{A}$B$42"; A_RESERV
 # =========================================================== 3. WEDDING LOG
 lg = wb.create_sheet("Wedding Log")
 lg.sheet_view.showGridLines = False
-FIRST, LAST = 4, 103
+FIRST, LAST = 4, 63
 cols = [
     ("Date",                 12, DATE,   "in"),
     ("Couple / Client",      24, None,   "in"),
