@@ -41,3 +41,20 @@ python3 /root/.claude/skills/synced/xlsx/scripts/recalc.py wedding-photography-p
 ```
 
 Requires `libreoffice-calc` for the recalculation step.
+
+## Single-tab Google Sheets version
+
+`build_single_tab.py` flattens the whole model onto one sheet and emits:
+
+- `model_upload.csv` — uploaded to Google Drive, where Sheets parses the
+  `=` cells as live formulas. This is the only format that survives the
+  Drive connector, which accepts inline text but not binary uploads.
+- `model_single_tab.xlsx` — used purely to recalculate and prove every
+  formula reference resolves correctly before upload.
+
+Layout: assumptions in rows 5-39, package economics 43-50, wedding log
+54-78 (totals on 79), year summary and tax block 83-123. All formulas
+reference cells on the same sheet, so there are no cross-tab links.
+
+Verified: 566 formulas recalculate clean, and 30 computed values match
+the five-tab workbook exactly.
