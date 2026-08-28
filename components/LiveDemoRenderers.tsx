@@ -19,7 +19,6 @@ export function RenderResult({
 }) {
   if (kind === "tbf_four_surfaces") return <TbfFourSurfaces loading={loading} result={result as TbfFourResp | null} />;
   if (kind === "tbf_full_stack") return <TbfFullStack loading={loading} result={result as TbfFullResp | null} />;
-  if (kind === "romanoff_full_stack") return <RomanoffFullStack loading={loading} result={result as RomanoffFullResp | null} accent={accent} />;
   if (kind === "press_quotes") return <PressQuotes loading={loading} result={result as PressQuotesResp | null} accent={accent} />;
   if (kind === "aeo_page") return <AeoPage loading={loading} result={result as AeoPageResp | null} accent={accent} />;
   if (kind === "sample_triage") return <SampleTriage loading={loading} result={result as SampleTriageResp | null} accent={accent} />;
@@ -37,7 +36,6 @@ type AeoBlock = { question: string; direct_answer: string; full_answer: string; 
 
 type TbfFourResp = { surfaces: FourSurfaces };
 type TbfFullResp = { stack: { social: FourSurfaces; seo: SeoBlock; aeo: AeoBlock; geo: { definition_snippet: string; comparison_snippet: string; statistic_snippet: string } } };
-type RomanoffFullResp = { stack: { press_quote: string; instagram: string; tiktok_script: string; podcast_pitch: string; seo: SeoBlock; aeo: AeoBlock; geo: { definition_snippet: string; three_signs_snippet: string; clinical_reframe_snippet: string; permission_grant_snippet: string } } };
 type PressQuotesResp = { quotes: { variant_a: { angle: string; quote: string }; variant_b: { angle: string; quote: string }; variant_c: { angle: string; quote: string }; suggested_pull_quote: string; credentials: string } };
 type AeoPageResp = { page: { url_slug: string; meta_title: string; meta_description: string; h1: string; direct_answer: string; full_answer: string; ethics_caveat: string; schema_faq_markup: string; schema_person_markup: string; geo_snippets: { definition_snippet: string; three_signs_snippet: string; clinical_reframe_snippet: string; permission_grant_snippet: string } } };
 type SampleTriageResp = { triage: { classification: { primary_category: string; confidence: number; reasoning: string }; fit_score: number; fit_reasoning: string; recommended_sample_pack: string; likely_formulation_problem: string; email: { subject: string; body: string } } };
@@ -79,34 +77,6 @@ function TbfFullStack({ loading, result }: { loading: boolean; result: TbfFullRe
             <Field label="Definition snippet" loading={loading} value={result?.stack.geo.definition_snippet} accent />
             <Field label="Comparison snippet" loading={loading} value={result?.stack.geo.comparison_snippet} accent />
             <Field label="Statistic snippet" loading={loading} value={result?.stack.geo.statistic_snippet} accent />
-          </div>
-        )}
-      </Row>
-    </div>
-  );
-}
-
-function RomanoffFullStack({ loading, result, accent }: { loading: boolean; result: RomanoffFullResp | null; accent: string }) {
-  const empty = !loading && !result;
-  return (
-    <div className="space-y-6">
-      <Row title="Press + Social" badge="4 surfaces" tint="#f5f5f5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Card title="Press quote" meta={result ? `${wc(result.stack.press_quote)} words` : ", "} loading={loading} text={result?.stack.press_quote} />
-          <Card title="Instagram caption" meta={result ? `${wc(result.stack.instagram)} words` : ", "} loading={loading} text={result?.stack.instagram} />
-          <Card title="TikTok / Reel script" meta={result ? `${wc(result.stack.tiktok_script)} words` : ", "} loading={loading} text={result?.stack.tiktok_script} />
-          <Card title="Podcast pitch" meta={result ? `${wc(result.stack.podcast_pitch)} words` : ", "} loading={loading} text={result?.stack.podcast_pitch} />
-        </div>
-      </Row>
-      <SeoRow loading={loading} value={result?.stack.seo} empty={empty} />
-      <AeoRow loading={loading} value={result?.stack.aeo} empty={empty} />
-      <Row title="GEO" badge="4 snippet types" tint={accent}>
-        {empty ? <Empty mode="GEO" /> : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Field label="Definition snippet" loading={loading} value={result?.stack.geo.definition_snippet} accent />
-            <Field label="Three-signs snippet" loading={loading} value={result?.stack.geo.three_signs_snippet} accent />
-            <Field label="Clinical reframe snippet" loading={loading} value={result?.stack.geo.clinical_reframe_snippet} accent />
-            <Field label="Permission grant snippet" loading={loading} value={result?.stack.geo.permission_grant_snippet} accent />
           </div>
         )}
       </Row>

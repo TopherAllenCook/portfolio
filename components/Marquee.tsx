@@ -9,7 +9,6 @@ const brands = [
   "One Music Schools",
   "InsCipher",
   "Get Found AI",
-  "Dr. Sabrina Romanoff",
   "Amavi",
   "Glide",
 ];

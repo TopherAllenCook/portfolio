@@ -30,7 +30,6 @@ export type WorkflowPreset = {
 export type RendererKind =
   | "tbf_four_surfaces"
   | "tbf_full_stack"
-  | "romanoff_full_stack"
   | "press_quotes"
   | "aeo_page"
   | "sample_triage"
@@ -181,96 +180,6 @@ export const BRANDS: Brand[] = [
               content: "In cannabis terpene production, timing is everything. Environmental variables like temperature, light intensity, and humidity during late flowering significantly impact terpene biosynthesis. Early-season harvests favor monoterpenes (limonene, terpinolene) producing light, citrusy profiles ideal for vapes and beverages. Mid-season hits the optimal balance with the highest total terpene content. Late-season produces sesquiterpene-rich extracts (caryophyllene, humulene) with deeper, spicier characteristics suited for premium concentrates. These natural vintages, similar to wine, create both formulation challenges (consistency) and brand opportunities (limited-edition vintage releases). Our year-on-year GC×GC data on the same cultivars shows seasonal myrcene variation of up to 18%, requiring blending protocols for year-round consistency.",
             },
           },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "romanoff",
-    client: "Dr. Sabrina Romanoff",
-    shortName: "Dr. Sabrina Romanoff",
-    accent: "#7C5B8C",
-    category: "Personal brand / clinical psychologist + press",
-    brainBase: "/sabrina-brain",
-    brainFiles: [
-      { slug: "voice-manual", title: "voice-manual.md", tagline: "9-axis stylometric profile. Clinical authority delivered conversationally.", emoji: "🎙️" },
-      { slug: "brand-canon", title: "brand-canon.md", tagline: "Verbatim bio lines + credentials cluster.", emoji: "📜" },
-      { slug: "services-catalog", title: "services-catalog.md", tagline: "Individual therapy, couples therapy, consulting, press services.", emoji: "🩺" },
-      { slug: "audience-personas", title: "audience-personas.md", tagline: "Journalist, social audience, therapy prospect, podcast booker.", emoji: "👥" },
-      { slug: "seo-keywords", title: "seo-keywords.md", tagline: "NYC therapist + mental-health keyword universe.", emoji: "🔍" },
-      { slug: "aeo-questions", title: "aeo-questions.md", tagline: "25 questions people ask AI engines about her topics.", emoji: "💬" },
-      { slug: "geo-snippets", title: "geo-snippets.md", tagline: "Quote-ready clinical reframes for AI engines.", emoji: "✂️" },
-      { slug: "press-history", title: "press-history.md", tagline: "USA Today, Washington Post, Today Show, BBC + 35 more outlets.", emoji: "📰" },
-      { slug: "research-corpus", title: "research-corpus.md", tagline: "Attachment, couples, anxiety, trauma citation backbone.", emoji: "📚" },
-      { slug: "automation-stack", title: "automation-stack.md", tagline: "Press-quote generator + cultural-moment watcher + 5 more.", emoji: "⚙️" },
-    ],
-    workflows: [
-      {
-        id: "romanoff_full_stack",
-        n8nName: "Nexus Agriscience — Showcase (Dr. Romanoff): Full Content Stack",
-        label: "Full Content Stack",
-        badge: "Press + Social + SEO + AEO + GEO · ~60s",
-        description: "The flagship workflow. Topic + audience in, 7 on-brand surfaces out: press quote, Instagram, TikTok script, podcast pitch, plus a full SEO bundle, AEO Q&A pack with FAQPage schema, and 4 GEO quote-ready snippets.",
-        webhook: `${N8N}/romanoff-content-stack`,
-        expectedSeconds: 60,
-        renderer: "romanoff_full_stack",
-        inputFields: [
-          { name: "topic", label: "Topic", type: "textarea", placeholder: "News event, cultural moment, clinical concept..." },
-          {
-            name: "audience",
-            label: "Audience",
-            type: "select",
-            defaultValue: "press",
-            options: [
-              { value: "press", label: "Press / journalist" },
-              { value: "social", label: "Social audience" },
-              { value: "prospect", label: "Therapy prospect" },
-              { value: "booker", label: "Podcast / TV booker" },
-            ],
-          },
-        ],
-        presets: [
-          { label: "Doomscrolling + anxiety", values: { topic: "The connection between doomscrolling and rising anxiety levels in young adults. New research on threat-detection circuitry and compulsive news consumption.", audience: "press" } },
-          { label: "Loneliness epidemic", values: { topic: "The Surgeon General's 2023 advisory framed loneliness as a public health crisis. What clinicians are actually seeing in their practices in 2026.", audience: "press" } },
-          { label: "Reality TV breakup", values: { topic: "A high-profile reality TV couple just publicly split mid-season. Press wants a clinical read on their on-camera communication patterns.", audience: "press" } },
-        ],
-      },
-      {
-        id: "romanoff_press_quote",
-        n8nName: "Nexus Agriscience — Showcase (Dr. Romanoff): Press-Quote Generator",
-        label: "Press-Quote Generator",
-        badge: "Outlet + topic → 3 quote variants · ~15s",
-        description: "Single-purpose workflow tuned for journalist deadlines. Takes outlet + topic + word count, returns three distinct quote variants (mechanism-led, reframe-led, three-signs), plus a suggested pull-quote line and the credentials block for attribution.",
-        webhook: `${N8N}/romanoff-press-quote`,
-        expectedSeconds: 15,
-        renderer: "press_quotes",
-        inputFields: [
-          { name: "outlet", label: "Outlet", type: "text", placeholder: "e.g. Cosmopolitan, Today Show, BBC" },
-          { name: "topic", label: "Topic the journalist is writing about", type: "textarea", placeholder: "What they're asking her to comment on..." },
-          { name: "word_count", label: "Word count per quote", type: "number", defaultValue: "60" },
-        ],
-        presets: [
-          { label: "Why people stay too long", values: { outlet: "Cosmopolitan", topic: "Why people stay in relationships past their expiration date. Sunk cost bias, intermittent reinforcement, attachment activation.", word_count: "60" } },
-          { label: "Holiday family stress", values: { outlet: "Today Show", topic: "Managing holiday family stress. Boundaries with in-laws, sibling dynamics, when to skip the visit entirely.", word_count: "45" } },
-          { label: "Workplace burnout 2026", values: { outlet: "Forbes", topic: "The new face of workplace burnout in 2026. Post-pandemic shifts, the always-on culture, and what HR is missing.", word_count: "80" } },
-        ],
-      },
-      {
-        id: "romanoff_aeo_page",
-        n8nName: "Nexus Agriscience — Showcase (Dr. Romanoff): AEO Page Generator",
-        label: "AEO Page Generator",
-        badge: "Question → full /answers/ page · ~40s",
-        description: "Takes one search-style question and generates a complete answer page tuned to be cited by AI engines (Perplexity, ChatGPT, Google AI Overview): SVO direct answer, full mechanism-driven answer, ethics caveat, Schema.org FAQPage + Person markup, and 4 GEO snippet types.",
-        webhook: `${N8N}/romanoff-aeo-page`,
-        expectedSeconds: 40,
-        renderer: "aeo_page",
-        inputFields: [
-          { name: "question", label: "Question (the literal search query)", type: "textarea", placeholder: "What are the 4 attachment styles in adult relationships?" },
-        ],
-        presets: [
-          { label: "4 attachment styles", values: { question: "What are the 4 attachment styles in adult relationships?" } },
-          { label: "Why doomscrolling at night", values: { question: "Why does my anxiety get worse when I doomscroll at night?" } },
-          { label: "Communication death spiral", values: { question: "What is the communication death spiral in couples?" } },
         ],
       },
     ],

@@ -9,7 +9,6 @@ import { works } from "@/lib/works";
 // take precedence over this catch-all dynamic route).
 const DEDICATED_PAGES = new Set([
   "nexus-marketing-engineer",
-  "sabrina-romanoff",
   "amavi",
   "doterra-wellness-program",
   "doterra-mothers-day-2020",
