@@ -15,6 +15,61 @@ export type Work = {
 
 export const works: Work[] = [
   {
+    slug: "ridley-academy",
+    client: "Ridley Academy",
+    role: "Growth Engineer",
+    period: "2026 · Active",
+    category: "Paid Acquisition · VSL Funnel · Creative Lab",
+    headline:
+      "Pitched with a working concept site, won the contract, then built the paid-acquisition engine for Stephen Ridley's piano-education brand.",
+    summary:
+      "This one started as an unsolicited concept: a cinematic landing experience and book-a-call VSL funnel, shipped as a real, browsable site to win the role. It worked. The engagement that followed covers the growth system end to end: campaign architecture across Meta, Google, and YouTube with a bidding graduation ladder, a live creative lab with ad-level winner reads feeding each new flight, a VSL funnel with tripwire economics, and the profit model behind the operation, delivered as a designed plan titled The $1,000,000 Month.",
+    highlights: [
+      "Won the engagement with a working concept site instead of a resume, then was hired to build the real thing",
+      "Authored the full cross-platform campaign architecture: naming system, bidding graduation ladder, budget plan",
+      "Runs a live Meta creative lab: hook library, DCO variants, ad-level winner and loser reads on every flight",
+      "Modeled the path to a seven-figure month and delivered it as a designed, client-facing plan",
+    ],
+    metrics: [
+      { label: "Platforms", value: "Meta · Google · YT" },
+      { label: "Funnel", value: "VSL + tripwire" },
+      { label: "Ads tested", value: "20+" },
+      { label: "Flagship", value: "The $1M Month" },
+    ],
+    link: {
+      label: "ridley-academy-concept.vercel.app",
+      href: "https://ridley-academy-concept.vercel.app",
+    },
+    accent: "#9B2D2D",
+    image: "/works/ridley-academy.jpeg",
+  },
+  {
+    slug: "cellcore-belongs-out",
+    client: "CellCore Biosciences",
+    role: "GTM Copy & Campaign Systems",
+    period: "2026 · Active",
+    category: "Health & Wellness · GTM · Copy Systems",
+    headline:
+      "A compliant go-to-market messaging system for a supplement launch: nine landing pages, a deep ad-angle well, and a voice rubric the whole team writes against.",
+    summary:
+      "Campaign messaging layer for the BioToxin Binder launch under Microbe Formulas' CellCore brand, built working back from the GTM date. Nine landing pages plus a master pillar page that defines the category term, a script well of 25 ad angles and 28 listicle bases, an email nurture series, and a podcast outreach pack. Every surface is written against a 14-lever voice rubric with DSHEA structure/function compliance built into the system itself, so content volume never outruns what the brand can legally claim.",
+    highlights: [
+      "Delivered nine campaign landing pages plus the master pillar page that defines the category term",
+      "Built the script well: 25 ad angles, 28 listicle bases, email nurture series, podcast host-read brief",
+      "Codified the brand voice into a 14-lever scoring rubric any writer on the team can hit",
+      "DSHEA structure/function compliance designed into the copy system rather than bolted on in legal review",
+    ],
+    metrics: [
+      { label: "Landing pages", value: "9" },
+      { label: "Ad angles", value: "25" },
+      { label: "Listicle bases", value: "28" },
+      { label: "Voice levers", value: "14" },
+    ],
+    link: { label: "cellcore.com", href: "https://cellcore.com" },
+    accent: "#2F7E6D",
+    image: "/works/cellcore-belongs-out.jpeg",
+  },
+  {
     slug: "nexus-marketing-engineer",
     client: "Nexus Agriscience / Terpene Belt Farms",
     role: "Marketing Engineer (Pitch)",
@@ -41,31 +96,30 @@ export const works: Work[] = [
     image: "/works/terpene-belt-farms.jpeg",
   },
   {
-    slug: "ridley-academy",
-    client: "Ridley Academy (Concept Pitch)",
-    role: "Designer & Builder (Pitch)",
-    period: "2026 — Proposal",
-    category: "Concept Site & VSL Funnel",
+    slug: "salubermd",
+    client: "SaluberMD / Clear Communications",
+    role: "Fractional Marketing Lead",
+    period: "2026 · Active",
+    category: "B2B2C Telehealth · Content · Demand Gen",
     headline:
-      "A cinematic book-a-call funnel concept for a piano-education brand, built as a working site to win the role.",
+      "Fractional marketing lead for a telehealth platform sold through gyms, employers, and associations.",
     summary:
-      "An unsolicited concept build for Stephen Ridley's piano-education brand: a dark, editorial landing experience and a book-a-call VSL funnel, designed and shipped as a real, browsable site to make the funnel strategy behind the application tangible rather than theoretical.",
+      "Ongoing engagement with Clear Communications marketing SaluberMD, a B2B2C virtual-care product: live doctors, AI health guidance, and smart-device monitoring, sold through partner channels rather than direct. The work spans the partner-facing web presence and the content engine behind it: the Gyms & Fitness market page shipped ahead of the sales team's outreach week, an employer benefits pack, LinkedIn content batches packaged as ready-to-post systems, a Google Ads account audit, and the SEO groundwork for the Clear Communication Academy brand.",
     highlights: [
-      "Designed and built a live concept site end to end (cinematic hero, VSL, book-a-call funnel)",
-      "Authored the funnel strategy and VSL framing around a free live-masterclass offer",
-      "Shipped the concept as a working site, not a slide, to demonstrate the build capability",
+      "Wrote and shipped the Gyms & Fitness partner page on the sales team's deadline",
+      "Packaged LinkedIn content batches as complete systems: copy, creative, and posting sheet",
+      "Audited the Google Ads account and mapped the campaign rebuild",
+      "Ran the technical and content SEO audit for the Clear Communication Academy site",
     ],
     metrics: [
-      { label: "Scope", value: "Concept + build" },
-      { label: "Turnaround", value: "Days" },
-      { label: "Stack", value: "Next.js" },
+      { label: "Model", value: "B2B2C" },
+      { label: "Channels", value: "Web · LinkedIn · Ads" },
+      { label: "Partner lanes", value: "Gyms · Employers" },
+      { label: "Scope", value: "Strategy + copy + build" },
     ],
-    link: {
-      label: "ridley-academy-concept.vercel.app",
-      href: "https://ridley-academy-concept.vercel.app",
-    },
-    accent: "#9B2D2D",
-    image: "/works/ridley-academy.jpeg",
+    link: { label: "salubermd.com", href: "https://www.salubermd.com" },
+    accent: "#2B6CB0",
+    image: "/works/salubermd.jpeg",
   },
   {
     slug: "real-estate-hospitality",

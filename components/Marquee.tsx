@@ -5,10 +5,13 @@ const brands = [
   "Jack Carr",
   "WGU Academy",
   "Nexus",
+  "Ridley Academy",
   "Terpene Belt Farms",
   "One Music Schools",
   "InsCipher",
+  "CellCore",
   "Get Found AI",
+  "SaluberMD",
   "Amavi",
   "Glide",
 ];
