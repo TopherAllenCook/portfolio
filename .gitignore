@@ -75,4 +75,10 @@ next-env.d.ts
 /.li-jobs/
 /.agents/
 /.planning/
-/.claude/
+# .claude: keep personal settings local, but track the shared impeccable install
+/.claude/*
+!/.claude/settings.json
+!/.claude/agents/
+!/.claude/skills/
+# impeccable engine binaries are fetched per platform on first run, never tracked
+/.claude/skills/impeccable/scripts/bin/
